@@ -89,6 +89,13 @@ h1,h2{font-family:'Aref Ruqaa',serif}h1{font-size:2.8rem}h2{font-size:2rem}
 .cross{background:#2b2a4a22}
 .tree{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
 @keyframes sway{to{rotate:4deg}}
+.art{display:block;width:100%;max-width:420px;margin:14px auto 22px;border-radius:24px;box-shadow:0 18px 40px #2b2a4a33;transition:transform 1s,opacity .9s}
+.open .art{transform:scale(2.5);opacity:0}
+.yg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.yc{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--c));box-shadow:0 12px 28px #2b2a4a30;transition:transform .4s}
+.yc img{width:100%;height:100%;object-fit:cover}
+.yc span{position:absolute;inset:auto 0 0;padding:10px;background:#fffdf8e6;border-top:4px solid var(--c);font-family:'Aref Ruqaa',serif;font-size:1.4rem}
+.yc.pull{transform:scale(1.08)}
 </style>
 </head>
 <body>
@@ -126,7 +133,7 @@ function render() {
   app.style.setProperty('--c', y ? y.color : '#3347d6');
   app.className = '';
   if (page === 'shelf') {
-    app.innerHTML = `<h2>اختار الدور</h2><p class="mute">كل دور في المبنى سنة</p>${tower(true)}`;
+    app.innerHTML = `<h2>اختار سنتك</h2><div class="yg">${YEARS.map((y, i) => `<button class="yc" style="--c:${y.color}" data-year="${i}"><img src="images/year${i + 1}.jpg" alt="" onerror="this.remove()"><span>${y.name}</span></button>`).join('')}</div>`;
   } else if (page === 'y') {
     app.innerHTML = `${back('shelf', 'السنين')}<h2>${y.name}</h2>
       <div class="seg">${['الترم الأول','الترم التاني'].map((t, i) => `<button class="${i == b ? 'on' : ''}" data-go="y/${a}/${i}">${t}</button>`).join('')}</div>
@@ -138,7 +145,7 @@ function render() {
       <div class="page">${rows(ALL.filter(f => f.id.startsWith([a,b,c,d].join('-') + '-')))}</div>`;
   } else {
     app.innerHTML = `<div class="hero"><svg class="compass" viewBox="0 0 64 64" fill="none" stroke="#fff"><circle cx="32" cy="32" r="28" stroke-dasharray="3 4"/><path d="M32 6 40 32 32 58 24 32Z"/></svg>
-      <h1>مكتبة عمارة</h1><p class="mute">ابنِ معرفتك دور فوق دور</p>${tower(false)}<button class="cta" id="enter">ادخل المبنى</button></div>`;
+      <h1>مكتبة عمارة</h1><p class="mute">ابنِ معرفتك دور فوق دور</p><img class="art" src="images/hero.jpg" alt="" onerror="this.outerHTML=tower(false)"><button class="cta" id="enter">ادخل المبنى</button></div>`;
   }
 }
 
