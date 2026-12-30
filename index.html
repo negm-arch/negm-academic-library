@@ -50,9 +50,32 @@ small,.mute{color:var(--mute);font-size:.78rem}
 #body{flex:1;display:grid;place-items:center;min-height:0;text-align:center;padding:4px}
 #body iframe{width:100%;height:100%;border:0}#body img{max-width:100%;max-height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{color:#fff;background-color:#132a8f;background-image:radial-gradient(circle at 80% 0,#3f7bff99,transparent 55%),radial-gradient(circle at 0 100%,#8b3fd999,transparent 55%),linear-gradient(#ffffff14 1px,transparent 1px);background-size:auto,auto,28px 28px;background-attachment:fixed}
+body::before{background-image:linear-gradient(90deg,#ffffff14 1px,transparent 1px)}
+.mute,.back{color:#cfdcff}
+.card,.row,.cats button,.seg,.pill,#q,#view{color:var(--ink)}
+.card small,.row small{color:var(--mute)}
+.seg button.on,.cats button.on{color:#fff}
+.cta{background:#fff;color:var(--ink);box-shadow:0 0 30px #7fe7ff99}
+.tower{width:100%;max-width:420px;display:block;margin:auto;overflow:visible;transition:transform .2s,opacity .7s}
+.floor{animation:rise .7s both;cursor:pointer;transition:translate .3s}
+.floor polygon{stroke:#fff;stroke-width:1.5;stroke-dasharray:1;animation:draw 1.6s both}
+.floor text{fill:#fff;font-size:14px;font-weight:800}
+.floor .win{fill:#fff6c9;fill-opacity:.85}
+.pick .floor:hover,.floor:focus-visible,.floor.pull{translate:-18px 0}
+@keyframes rise{from{opacity:0;transform:translateY(-90px)}}
+@keyframes draw{from{stroke-dashoffset:1;fill-opacity:0}}
+.open .tower{transform:scale(3)!important;opacity:0;transition:.9s}
+.compass{position:absolute;top:0;left:0;width:64px;animation:spin 18s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.hero{position:relative}
+.cross{position:fixed;pointer-events:none;background:#7fe7ff55;z-index:1}
+#cx{top:0;bottom:0;width:1px;left:-9px}#cy{left:0;right:0;height:1px;top:-9px}
 </style>
 </head>
 <body>
+<i class="cross" id="cx"></i><i class="cross" id="cy"></i>
 <header>
   <button class="logo" id="home">NEGM Library</button>
   <button class="pill" id="fav">المفضلة</button>
@@ -85,8 +108,7 @@ function render() {
   app.style.setProperty('--c', y ? y.color : '#3347d6');
   app.className = '';
   if (page === 'shelf') {
-    app.innerHTML = `<h2>اختار سنتك</h2><div class="years">${YEARS.map((y, i) =>
-      `<button class="year" style="--c:${y.color}" data-year="${i}"><b>${i + 1}</b><span>${y.name}<br>${y.terms.flat().length} مواد</span></button>`).join('')}</div>`;
+    app.innerHTML = `<h2>اختار الدور</h2><p class="mute">كل دور في المبنى سنة</p>${tower(true)}`;
   } else if (page === 'y') {
     app.innerHTML = `${back('shelf', 'السنين')}<h2>${y.name}</h2>
       <div class="seg">${['الترم الأول','الترم التاني'].map((t, i) => `<button class="${i == b ? 'on' : ''}" data-go="y/${a}/${i}">${t}</button>`).join('')}</div>
@@ -97,12 +119,25 @@ function render() {
       <div class="cats">${CATS.map((t, i) => `<button class="${i == d ? 'on' : ''}" data-go="s/${a}/${b}/${c}/${i}">${t}</button>`).join('')}</div>
       <div class="page">${rows(ALL.filter(f => f.id.startsWith([a,b,c,d].join('-') + '-')))}</div>`;
   } else {
-    const paper = [[4,8],[82,4],[10,68],[84,62],[68,82]].map(([x,t], i) => `<i style="left:${x}%;top:${t}%;animation-delay:-${i}s"></i>`).join('');
-    app.innerHTML = `<div class="hero"><h1>مكتبة عمارة</h1><p class="mute">كل موادك من سنة أولى لرابعة في مكان واحد</p>
-      <div class="scene">${paper}<div class="cover">NEGM<br>Library</div></div><button class="cta" id="enter">ادخل المكتبة</button></div>`;
+    app.innerHTML = `<div class="hero"><svg class="compass" viewBox="0 0 64 64" fill="none" stroke="#fff"><circle cx="32" cy="32" r="28" stroke-dasharray="3 4"/><path d="M32 6 40 32 32 58 24 32Z"/></svg>
+      <h1>مكتبة عمارة</h1><p class="mute">ابنِ معرفتك دور فوق دور</p>${tower(false)}<button class="cta" id="enter">ادخل المبنى</button></div>`;
   }
 }
 
+const P = (pts, fill, extra = '') => `<polygon pathLength="1" points="${pts}" fill="${fill}" ${extra}/>`;
+function tower(pick) {
+  return `<svg class="tower ${pick ? 'pick' : ''}" viewBox="0 0 360 390" direction="ltr">${YEARS.map((y, i) => {
+    const t = 274 - i * 66, c = y.color;
+    let w = '';
+    for (let k = 0; k < 4; k++) {
+      const l = 72 + k * 22, a = t + (l - 60) / 2 + 14, r = 176 + k * 22, b = t + 50 - (r - 160) / 2 + 14;
+      w += P(`${l},${a} ${l+14},${a+7} ${l+14},${a+35} ${l},${a+28}`, '', 'class="win"') + P(`${r},${b} ${r+14},${b-7} ${r+14},${b+21} ${r},${b+28}`, '', 'class="win"');
+    }
+    return `<g class="floor" style="animation-delay:${i * .25}s" ${pick ? `data-year="${i}" tabindex="0" role="button" aria-label="${y.name}"` : ''}>
+      ${P(`160,${t-50} 260,${t} 160,${t+50} 60,${t}`, c)}${P(`60,${t} 160,${t+50} 160,${t+106} 60,${t+56}`, c, 'style="filter:brightness(.8)"')}${P(`160,${t+50} 260,${t} 260,${t+56} 160,${t+106}`, c, 'style="filter:brightness(.6)"')}${w}
+      ${pick ? `<path d="M262 ${t+28}H280" stroke="#fff" stroke-dasharray="3"/><text x="320" y="${t+33}" text-anchor="middle">${y.name}</text>` : ''}</g>`;
+  }).join('')}</svg>`;
+}
 let from;
 function openFile(id, el) {
   const f = ALL.find(x => x.id === id);
@@ -122,7 +157,7 @@ $('#x').onclick = () => {
   $('#view').animate([{ transform: 'none' }, from], 350).onfinish = () => { $('#view').style.display = 'none'; $('#body').innerHTML = ''; };
 };
 document.addEventListener('click', e => {
-  const t = e.target.closest('button'); if (!t) return;
+  const t = e.target.closest('button,[data-year]'); if (!t) return;
   const d = t.dataset;
   if (t.id === 'enter') { app.classList.add('open'); setTimeout(() => go('shelf'), 900); }
   else if (d.year) { t.classList.add('pull'); setTimeout(() => go('y/' + d.year), 400); }
@@ -142,6 +177,12 @@ $('#q').oninput = e => {
   q ? list('نتايج البحث', ALL.filter(f => (f.t + ' ' + f.where).includes(q))) : render();
 };
 addEventListener('hashchange', () => { $('#q').value = ''; render(); scrollTo(0, 0); });
+addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.year) e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+addEventListener('pointermove', e => {
+  $('#cx').style.left = e.clientX + 'px'; $('#cy').style.top = e.clientY + 'px';
+  const t = $('.tower');
+  if (t && !matchMedia('(prefers-reduced-motion:reduce)').matches) t.style.transform = `perspective(900px) rotateY(${(e.clientX / innerWidth - .5) * 18}deg) rotateX(${(.5 - e.clientY / innerHeight) * 8}deg)`;
+});
 render();
 </script>
 </body>
