@@ -21,16 +21,16 @@ const S = name => ({
 
 const data = {
   years: [
-    { name: "سنة أولى", color: "#0fb9b1", terms: [
+    { name: "سنة أولى", title: "FIRST YEAR", description: "Foundation, drawing, design and the first steps into architectural thinking.", image: "images/year1.jpg", color: "#0fb9b1", terms: [
       { subjects: [S("تصميم معماري ١"), S("رسم معماري"), S("تاريخ العمارة ١")] },
       { subjects: [S("تصميم معماري ٢"), S("إنشاء معماري ١"), S("الإظهار المعماري")] } ] },
-    { name: "سنة تانية", color: "#8854d0", terms: [
+    { name: "سنة تانية", title: "SECOND YEAR", description: "Developing architectural thinking, composition and spatial design.", image: "images/year2.jpg", color: "#8854d0", terms: [
       { subjects: [S("تصميم معماري ٣"), S("إنشاء معماري ٢"), S("نظريات العمارة")] },
       { subjects: [S("تصميم معماري ٤"), S("تاريخ العمارة ٢"), S("الحاسب في العمارة")] } ] },
-    { name: "سنة تالتة", color: "#f7831f", terms: [
+    { name: "سنة تالتة", title: "THIRD YEAR", description: "Advanced architectural design, construction and architectural systems.", image: "images/year3.jpg", color: "#f7831f", terms: [
       { subjects: [S("تصميم معماري ٥"), S("تخطيط عمراني"), S("رسومات تنفيذية ١")] },
       { subjects: [S("تصميم معماري ٦"), S("التحكم البيئي"), S("رسومات تنفيذية ٢")] } ] },
-    { name: "سنة رابعة", color: "#e0245e", terms: [
+    { name: "سنة رابعة", title: "FOURTH YEAR", description: "Professional architectural thinking, research and advanced design.", image: "images/year4.jpg", color: "#e0245e", terms: [
       { subjects: [S("تصميم معماري ٧"), S("تصميم عمراني"), S("اقتصاديات البناء")] },
       { subjects: [S("مشروع التخرج"), S("ممارسة المهنة"), S("الإسكان")] } ] }
   ]

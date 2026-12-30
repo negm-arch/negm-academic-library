@@ -17,6 +17,7 @@ const site = $("#site");
 let currentYear = null;
 let currentTerm = null;
 let currentSubject = null;
+let currentTermIndex = 0;
 
 
 /* ============================================================
@@ -522,117 +523,225 @@ function getYears() {
 
 function renderYears() {
 
-  const container = $("#yearsGrid");
-
-  if (!container) return;
-
   const years = getYears();
-
-  /*
-    لو data.js فاضي، يفضل الموقع شكله صحيح.
-  */
 
   const fallbackYears = [
     {
-      title: "سنة أولى",
       number: "01",
+      title: "FIRST YEAR",
+      description:
+        "Foundation, drawing, design and the first steps into architectural thinking.",
       image: "images/year1.jpg"
     },
     {
-      title: "سنة ثانية",
       number: "02",
+      title: "SECOND YEAR",
+      description:
+        "Developing architectural thinking, composition and spatial design.",
       image: "images/year2.jpg"
     },
     {
-      title: "سنة ثالثة",
       number: "03",
+      title: "THIRD YEAR",
+      description:
+        "Advanced architectural design, construction and architectural systems.",
       image: "images/year3.jpg"
     },
     {
-      title: "سنة رابعة",
       number: "04",
+      title: "FOURTH YEAR",
+      description:
+        "Professional architectural thinking, research and advanced design.",
       image: "images/year4.jpg"
     }
   ];
 
   const source =
-    years.length
-      ? years
-      : fallbackYears;
+    years.length ? years : fallbackYears;
 
 
-  container.innerHTML = source.map((year, index) => {
+  const numbers =
+    $("#yearNumbers");
 
-    const number =
-      year.number ||
-      year.id ||
-      String(index + 1).padStart(2, "0");
+  numbers.innerHTML =
+    source.map((year, index) => {
 
-    const title =
-      year.title ||
-      year.name ||
-      year.label ||
-      `سنة ${index + 1}`;
+      const number =
+        String(
+          year.number ||
+          index + 1
+        ).padStart(2, "0");
+
+      return `
+        <button
+          class="year-number-item ${index === 0 ? "active" : ""}"
+          data-year-index="${index}"
+        >
+          ${number}
+        </button>
+      `;
+
+    }).join("");
+
+
+  function activateYear(index) {
+
+    const year =
+      source[index];
+
+    if (!year) return;
+
+    currentYear =
+      year;
+
+    currentYear.index =
+      index;
+
+
+    $$(".year-number-item")
+      .forEach((item, i) => {
+
+        item.classList.toggle(
+          "active",
+          i === index
+        );
+
+      });
+
 
     const image =
       year.image ||
       year.img ||
       `images/year${index + 1}.jpg`;
 
-    return `
 
-      <article
-        class="year-card"
-        data-year-index="${index}"
-      >
-
-        <div
-          class="year-image"
-          style="background-image:url('${image}')"
-        ></div>
-
-        <div class="year-number">
-          ${String(number).padStart(2,"0")}
-        </div>
-
-        <div class="year-meta">
-
-          <span>
-            ${title}
-          </span>
-
-          <span class="year-arrow">
-            →
-          </span>
-
-        </div>
-
-      </article>
-
-    `;
-
-  }).join("");
+    const visual =
+      $("#yearVisualImage");
 
 
-  $$(".year-card").forEach(card => {
+    if (gs) {
 
-    card.addEventListener("click", () => {
+      gs.to(visual, {
+        opacity: 0,
+        scale: 1.14,
+        duration: .3,
 
-      const index =
-        Number(card.dataset.yearIndex);
+        onComplete: () => {
 
-      openYear(index);
+          visual.style.backgroundImage =
+            `url("${image}")`;
+
+          gs.to(visual, {
+            opacity: 1,
+            scale: 1.08,
+            duration: .8,
+            ease: "power4.out"
+          });
+
+        }
+      });
+
+    } else {
+
+      visual.style.backgroundImage =
+        `url("${image}")`;
+
+    }
+
+
+    $("#activeYearTitle").textContent =
+      year.title ||
+      year.name ||
+      `YEAR ${index + 1}`;
+
+
+    $("#activeYearDescription").textContent =
+      year.description ||
+      "Architectural knowledge, organized into one digital environment.";
+
+
+    $(".years-counter").textContent =
+      `${String(index + 1).padStart(2,"0")} / ${String(source.length).padStart(2,"0")}`;
+
+  }
+
+
+  $$(".year-number-item").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+      activateYear(
+        Number(item.dataset.yearIndex)
+      );
 
     });
 
   });
 
+
+  $("#yearNext").onclick = () => {
+
+    const current =
+      Number(
+        $(".year-number-item.active")
+          ?.dataset.yearIndex || 0
+      );
+
+    const next =
+      (current + 1) % source.length;
+
+    activateYear(next);
+
+  };
+
+
+  activateYear(0);
+
+
+  if (gs) {
+
+    gs.from(".year-number-item", {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      stagger: .08,
+      ease: "power4.out"
+    });
+
+    gs.from(".years-visual", {
+      x: 100,
+      opacity: 0,
+      duration: 1.2,
+      ease: "power4.out"
+    });
+
+  }
+
 }
 
+/* Entry into subjects (kept working): click the year image,
+   or double-click the active year number. */
+(function bindYearEntry() {
+  const visual = $(".years-visual");
+  if (visual) {
+    visual.setAttribute("role", "button");
+    visual.setAttribute("tabindex", "0");
+    visual.setAttribute("aria-label", "Open selected year");
+    visual.addEventListener("click", () => openYear(currentYear?.index || 0));
+    visual.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openYear(currentYear?.index || 0); }
+    });
+  }
+  const numbers = $("#yearNumbers");
+  if (numbers) {
+    numbers.addEventListener("dblclick", e => {
+      const item = e.target.closest(".year-number-item");
+      if (item) openYear(Number(item.dataset.yearIndex));
+    });
+  }
+})();
 
-/* ============================================================
-   OPEN YEAR
-============================================================ */
+
 
 function openYear(index) {
 
@@ -644,32 +753,24 @@ function openYear(index) {
 
   currentYear.index = index;
 
-  gs && gs.to(window, {
-    scrollTo: {
-      y: $("#academic"),
-      offsetY: 0
-    },
-    duration: .8,
-    ease: "power3.inOut"
-  });
-
-
   $("#years").classList.add("hidden");
 
-  const academic = $("#academic");
+  $("#academic").classList.remove("hidden");
 
-  academic.classList.remove("hidden");
+  renderSubjects(0);
 
-  renderAcademic(currentYear);
-
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
   if (gs) {
 
     gs.fromTo(
-      academic,
+      "#academic",
       {
         opacity: 0,
-        scale: .94
+        scale: .92
       },
       {
         opacity: 1,
@@ -813,152 +914,149 @@ function normalizeResources(subject) {
 
 
 /* ============================================================
-   ACADEMIC PAGE
+   SUBJECTS SCREEN (Ahmed's renderSubjects / openSubject)
 ============================================================ */
 
-function renderAcademic(year) {
+function renderSubjects(termIndex = 0) {
 
-  const number =
-    year.number ||
-    String((year.index || 0) + 1)
-      .padStart(2,"0");
+  const terms = normalizeTerms(currentYear);
+
+  if (!terms.length) return;
+
+  currentTermIndex = Math.max(0, Math.min(termIndex, terms.length - 1));
+  currentTerm = terms[currentTermIndex];
+  const academicLabel = $("#academicLabel");
+  if (academicLabel) academicLabel.textContent =
+    `${String((currentYear.index || 0) + 1).padStart(2, "0")} / ${currentYear.name || currentYear.title || ""}`;
+
+  const subjects = normalizeSubjects(currentTerm);
 
   const title =
-    year.title ||
-    year.name ||
-    `YEAR ${number}`;
+    currentTerm.title ||
+    currentTerm.name ||
+    `TERM ${String(currentTermIndex + 1).padStart(2, "0")}`;
 
-  $("#academicLabel").textContent =
-    `${number} / ${title}`;
+  const subjectList = subjects.map((subject, index) => {
+
+    const name =
+      subject.title ||
+      subject.name ||
+      `SUBJECT ${index + 1}`;
+
+    const image =
+      subject.image ||
+      subject.img ||
+      `images/year${(currentYear.index || 0) + 1}.jpg`;
+
+    return `
+      <button
+        class="subject-row"
+        data-subject-index="${index}"
+      >
+
+        <span class="subject-number">
+          ${String(index + 1).padStart(2, "0")}
+        </span>
+
+        <span
+          class="subject-thumb"
+          style="background-image:url('${image}')"
+        ></span>
+
+        <span class="subject-name">
+          ${name}
+        </span>
+
+        <span class="subject-arrow">
+          →
+        </span>
+
+      </button>
+    `;
+
+  }).join("");
 
 
-  const terms =
-    normalizeTerms(year);
+  $("#academicContent").innerHTML = `
 
+    <div class="subjects-screen">
 
-  $("#academicContent").innerHTML =
-    terms.map((term, termIndex) => {
+      <div class="subjects-intro">
 
-      const termTitle =
-        term.title ||
-        term.name ||
-        term.label ||
-        `TERM ${termIndex + 1}`;
-
-      const subjects =
-        normalizeSubjects(term);
-
-
-      return `
-
-        <div class="term-block">
-
-          <div class="term-title">
-
-            <h3>
-              ${termTitle}
-            </h3>
-
-            <span>
-              ${String(termIndex + 1)
-                .padStart(2,"0")}
-              / TERM
-            </span>
-
-          </div>
-
-
-          <div class="subject-grid">
-
-            ${
-              subjects.length
-              ?
-              subjects.map(
-                (subject, subjectIndex) => {
-
-                  return `
-
-                    <article
-                      class="subject"
-                      data-term="${termIndex}"
-                      data-subject="${subjectIndex}"
-                    >
-
-                      <span class="subject-index">
-                        ${String(subjectIndex + 1)
-                          .padStart(2,"0")}
-                      </span>
-
-                      <h4>
-                        ${
-                          subject.title ||
-                          subject.name ||
-                          `SUBJECT ${subjectIndex + 1}`
-                        }
-                      </h4>
-
-                      <span class="subject-arrow">
-                        →
-                      </span>
-
-                    </article>
-
-                  `;
-
-                }
-              ).join("")
-              :
-              `
-                <div class="subject">
-                  <span class="subject-index">
-                    01
-                  </span>
-
-                  <h4>
-                    SUBJECTS
-                  </h4>
-
-                  <span class="subject-arrow">
-                    →
-                  </span>
-                </div>
-              `
-            }
-
-          </div>
-
+        <div class="subjects-kicker">
+          SELECT A SUBJECT
         </div>
 
-      `;
+        <h2>
+          EXPLORE
+          <br>
+          <span>SUBJECTS.</span>
+        </h2>
 
-    }).join("");
+        <p>
+          Your complete guide to
+          architectural subjects
+          and resources.
+        </p>
+
+        <div class="term-switch" role="tablist" aria-label="Terms">
+          ${terms.map((term, i) => `
+            <button class="term-switch-btn${i === currentTermIndex ? " active" : ""}"
+              data-term-index="${i}" role="tab" aria-selected="${i === currentTermIndex}">
+              TERM ${String(i + 1).padStart(2, "0")}
+            </button>`).join("")}
+        </div>
+
+        <div class="subjects-counter">
+          ${String(currentTermIndex + 1).padStart(2, "0")} / ${String(subjects.length).padStart(2, "0")}
+        </div>
+
+      </div>
 
 
-  $$(".subject").forEach(subject => {
+      <div class="subjects-list">
 
-    subject.addEventListener("click", () => {
+        ${subjectList}
 
-      const ti =
-        Number(subject.dataset.term);
+      </div>
 
-      const si =
-        Number(subject.dataset.subject);
+    </div>
+  `;
 
-      openSubject(ti, si);
+
+  $$(".subject-row").forEach(row => {
+
+    row.addEventListener("click", () => {
+
+      const index =
+        Number(row.dataset.subjectIndex);
+
+      openSubject(index);
 
     });
 
   });
 
+  $$(".term-switch-btn").forEach(btn => {
+    btn.addEventListener("click", () => renderSubjects(Number(btn.dataset.termIndex)));
+  });
+
 
   if (gs) {
 
-    gs.from(".term-block", {
-      y: 70,
+    gs.from(".subjects-intro", {
+      x: -70,
       opacity: 0,
-      duration: .8,
-      stagger: .18,
-      ease: "power3.out"
+      duration: .9,
+      ease: "power4.out"
+    });
+
+    gs.from(".subject-row", {
+      x: 90,
+      opacity: 0,
+      duration: .7,
+      stagger: .09,
+      ease: "power4.out"
     });
 
   }
@@ -966,17 +1064,7 @@ function renderAcademic(year) {
 }
 
 
-/* ============================================================
-   SUBJECT
-============================================================ */
-
-function openSubject(termIndex, subjectIndex) {
-
-  const terms =
-    normalizeTerms(currentYear);
-
-  currentTerm =
-    terms[termIndex];
+function openSubject(subjectIndex) {
 
   const subjects =
     normalizeSubjects(currentTerm);
@@ -986,6 +1074,7 @@ function openSubject(termIndex, subjectIndex) {
 
   if (!currentSubject) return;
 
+  currentSubject.index = subjectIndex;
 
   const resources =
     normalizeResources(currentSubject);
@@ -997,158 +1086,151 @@ function openSubject(termIndex, subjectIndex) {
     `SUBJECT ${subjectIndex + 1}`;
 
 
-  const academicContent =
-    $("#academicContent");
+  $("#academicContent").innerHTML = `
 
+    <div class="resource-screen">
 
-  academicContent.innerHTML = `
+      <div class="resource-header">
 
-    <div class="term-block">
+        <button
+          class="resource-back"
+          id="resourceBack"
+        >
+          ← BACK TO SUBJECTS
+        </button>
 
-      <div class="term-title">
-
-        <h3>
-          ${subjectTitle}
-        </h3>
-
-        <span>
-          RESOURCE SYSTEM
-        </span>
+        <div class="mini-logo">
+          NEGM
+        </div>
 
       </div>
 
 
-      <div class="resource-panel">
+      <div class="resource-main">
+
+        <div class="resource-number">
+
+          ${String(subjectIndex + 1).padStart(2,"0")}
+
+        </div>
+
+
+        <div class="resource-information">
+
+          <div class="resource-kicker">
+            ${currentYear.name || currentYear.title || "ACADEMIC LIBRARY"}
+          </div>
+
+          <h2>
+            ${subjectTitle}
+          </h2>
+
+          <p>
+            ${
+              currentSubject.description ||
+              "Architectural knowledge, lectures, drawings and references."
+            }
+          </p>
+
+          <div class="resource-blue-line"></div>
+
+        </div>
+
+
+        <div class="resource-image"
+          style="
+            background-image:
+            url('${
+              currentSubject.image ||
+              currentSubject.img ||
+              `images/year${(currentYear.index || 0) + 1}.jpg`
+            }');
+          "
+        ></div>
+
+      </div>
+
+
+      <div class="resource-tabs">
 
         ${
           resources.length
           ?
-          resources.map(
-            (resource, index) => {
+          resources.map((resource, index) => {
 
-              return `
+            return `
 
-                <article
-                  class="resource"
-                  data-resource-index="${index}"
-                >
+              <button
+                class="resource-tab"
+                data-resource-index="${index}"
+              >
 
-                  <small>
-                    ${String(index + 1)
-                      .padStart(2,"0")}
-                  </small>
+                <span>
+                  ${
+                    resource.title ||
+                    resource.name ||
+                    `RESOURCE ${index + 1}`
+                  }
+                </span>
 
-                  <strong>
-                    ${
-                      resource.title ||
-                      resource.name ||
-                      `RESOURCE ${index + 1}`
-                    }
-                  </strong>
+                <span>→</span>
 
-                </article>
+              </button>
 
-              `;
+            `;
 
-            }
-          ).join("")
+          }).join("")
           :
           `
-            <div class="resource">
+            <button class="resource-tab">
+              <span>LECTURES</span>
+              <span>→</span>
+            </button>
 
-              <small>01</small>
+            <button class="resource-tab">
+              <span>BOOKS</span>
+              <span>→</span>
+            </button>
 
-              <strong>
-                LECTURES
-              </strong>
+            <button class="resource-tab">
+              <span>DRAWINGS</span>
+              <span>→</span>
+            </button>
 
-            </div>
+            <button class="resource-tab">
+              <span>EXAMS</span>
+              <span>→</span>
+            </button>
 
-            <div class="resource">
-
-              <small>02</small>
-
-              <strong>
-                BOOKS PDF
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>03</small>
-
-              <strong>
-                IMAGES
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>04</small>
-
-              <strong>
-                DRAWINGS
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>05</small>
-
-              <strong>
-                SUMMARIES
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>06</small>
-
-              <strong>
-                PREVIOUS EXAMS
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>07</small>
-
-              <strong>
-                REFERENCES
-              </strong>
-
-            </div>
-
-            <div class="resource">
-
-              <small>08</small>
-
-              <strong>
-                EXERCISES
-              </strong>
-
-            </div>
+            <button class="resource-tab">
+              <span>REFERENCES</span>
+              <span>→</span>
+            </button>
           `
         }
 
       </div>
 
     </div>
-
   `;
 
 
-  $$(".resource").forEach(resource => {
+  $("#resourceBack").addEventListener(
+    "click",
+    () => {
 
-    resource.addEventListener("click", () => {
+      renderSubjects(currentTermIndex);
+
+    }
+  );
+
+
+  $$(".resource-tab").forEach(tab => {
+
+    tab.addEventListener("click", () => {
 
       const index =
-        Number(resource.dataset.resourceIndex);
+        Number(tab.dataset.resourceIndex);
 
       if (
         Number.isFinite(index) &&
@@ -1166,12 +1248,18 @@ function openSubject(termIndex, subjectIndex) {
 
   if (gs) {
 
-    gs.from(".resource", {
-      scale: .85,
+    gs.from(".resource-main", {
+      scale: .88,
       opacity: 0,
-      y: 30,
-      duration: .7,
-      stagger: .07,
+      duration: 1.1,
+      ease: "power4.out"
+    });
+
+    gs.from(".resource-tab", {
+      y: 40,
+      opacity: 0,
+      duration: .6,
+      stagger: .08,
       ease: "power3.out"
     });
 
@@ -1191,6 +1279,7 @@ function openResource(resource) {
     const items = resource.items;
 
     $("#academicContent").innerHTML = `
+      <button class="resource-back" id="filesBack">← BACK TO SUBJECT</button>
       <div class="term-block">
         <div class="term-title">
           <h3>${resource.title || resource.name || "RESOURCE"}</h3>
@@ -1206,6 +1295,8 @@ function openResource(resource) {
         </div>
       </div>`;
 
+    const filesBack = $("#filesBack");
+    if (filesBack) filesBack.addEventListener("click", () => openSubject(currentSubject?.index || 0));
     $$(".resource[data-file-index]").forEach(el => {
       el.addEventListener("click", () => openResource(items[Number(el.dataset.fileIndex)]));
     });
@@ -1376,6 +1467,11 @@ $$("[data-scroll]").forEach(button => {
       document.getElementById(id);
 
     if (!target) return;
+
+    if (id === "years" || id === "hero") {
+      $("#academic").classList.add("hidden");
+      $("#years").classList.remove("hidden");
+    }
 
     gs && gs.to(window, {
       scrollTo: {

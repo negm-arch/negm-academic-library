@@ -1591,3 +1591,883 @@ button {
   }
 
 }
+/* =========================================================
+   NEGM — EDITORIAL YEARS SYSTEM
+========================================================= */
+
+.years {
+  min-height: 100svh;
+  padding: 0;
+  background: #030303;
+  overflow: hidden;
+}
+
+.years-nav {
+  height: 78px;
+
+  padding: 0 3vw;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(255,255,255,.12);
+
+  position: relative;
+  z-index: 20;
+}
+
+.mini-logo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.years-nav-title,
+.years-counter {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: #777;
+}
+
+.years-counter {
+  color: white;
+}
+
+
+.years-layout {
+  min-height: calc(100svh - 78px);
+
+  display: grid;
+
+  grid-template-columns:
+    48% 52%;
+
+  position: relative;
+}
+
+
+.years-left {
+  position: relative;
+
+  padding:
+    8vh 5vw;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+
+  z-index: 5;
+}
+
+
+.years-kicker {
+  font-family: var(--mono);
+
+  color: var(--blue);
+
+  font-size: 8px;
+
+  letter-spacing: .2em;
+
+  margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   GIANT YEAR NUMBERS
+========================================================= */
+
+.year-numbers {
+  display: flex;
+  align-items: center;
+
+  gap: clamp(4px, .7vw, 12px);
+
+  white-space: nowrap;
+
+  overflow: visible;
+}
+
+.year-number-item {
+  position: relative;
+
+  font-size:
+    clamp(90px, 12vw, 190px);
+
+  line-height: .75;
+
+  letter-spacing: -.12em;
+
+  font-weight: 900;
+
+  color: transparent;
+
+  -webkit-text-stroke:
+    1px rgba(255,255,255,.25);
+
+  cursor: pointer;
+
+  transition:
+    color .6s ease,
+    -webkit-text-stroke .6s ease,
+    transform .6s cubic-bezier(.2,.8,.1,1);
+}
+
+
+.year-number-item.active {
+  color: white;
+
+  -webkit-text-stroke:
+    0 transparent;
+
+  transform:
+    translateY(-8px);
+}
+
+
+.year-number-item.active::after {
+  content: "";
+
+  position: absolute;
+
+  width: 15px;
+  height: 15px;
+
+  background: var(--blue);
+
+  bottom: -20px;
+  right: 5px;
+
+  box-shadow:
+    0 0 15px var(--blue),
+    0 0 30px rgba(21,87,255,.7);
+}
+
+
+/* =========================================================
+   YEAR INFO
+========================================================= */
+
+.year-info {
+  margin-top: 60px;
+
+  max-width: 320px;
+}
+
+.year-info-title {
+  font-family: var(--mono);
+
+  font-size: 10px;
+
+  letter-spacing: .08em;
+
+  color: white;
+}
+
+.year-blue-line {
+  width: 35px;
+  height: 2px;
+
+  margin: 16px 0;
+
+  background: var(--blue);
+
+  box-shadow:
+    0 0 10px rgba(21,87,255,.7);
+}
+
+.year-info p {
+  color: #777;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+.year-next {
+  position: absolute;
+
+  bottom: 7vh;
+  right: 5vw;
+
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  letter-spacing: .15em;
+
+  color: #aaa;
+}
+
+.year-next span {
+  color: var(--blue);
+
+  font-size: 20px;
+
+  margin-left: 12px;
+
+  transition:
+    transform .35s ease;
+}
+
+.year-next:hover span {
+  display: inline-block;
+
+  transform:
+    translateX(10px);
+
+  filter:
+    drop-shadow(0 0 8px var(--blue));
+}
+
+
+/* =========================================================
+   YEAR IMAGE
+========================================================= */
+
+.years-visual {
+  position: relative;
+
+  overflow: hidden;
+
+  border-left:
+    1px solid rgba(255,255,255,.12);
+}
+
+.year-visual-image {
+  position: absolute;
+  inset: 0;
+
+  background:
+    center / cover no-repeat;
+
+  filter:
+    grayscale(1)
+    brightness(.55)
+    contrast(1.1);
+
+  transform: scale(1.08);
+
+  transition:
+    transform 1.4s cubic-bezier(.15,.8,.1,1),
+    background-image .2s ease;
+}
+
+.years-visual:hover .year-visual-image {
+  transform: scale(1.15);
+}
+
+.year-visual-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #030303 0%,
+      rgba(3,3,3,.15) 35%,
+      rgba(3,3,3,.15)
+    );
+}
+
+.year-visual-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.08) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    90px 90px;
+
+  opacity: .15;
+
+  transform:
+    perspective(800px)
+    rotateY(-10deg)
+    scale(1.2);
+}
+
+.year-visual-blue {
+  position: absolute;
+
+  width: 2px;
+  height: 130%;
+
+  top: -15%;
+  left: 42%;
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(21,87,255,.1),
+      var(--blue),
+      rgba(21,87,255,.1),
+      transparent
+    );
+
+  box-shadow:
+    0 0 20px rgba(21,87,255,.8),
+    0 0 50px rgba(21,87,255,.3);
+
+  transform:
+    rotate(12deg);
+}
+
+
+/* =========================================================
+   SUBJECT LIST
+========================================================= */
+
+.subjects-screen {
+  min-height: calc(100svh - 78px);
+
+  display: grid;
+
+  grid-template-columns:
+    42% 58%;
+
+  align-items: center;
+
+  gap: 4vw;
+}
+
+
+.subjects-intro {
+  padding-left: 5vw;
+}
+
+.subjects-kicker {
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  letter-spacing: .18em;
+
+  color: #777;
+
+  margin-bottom: 28px;
+}
+
+.subjects-intro h2 {
+  font-size:
+    clamp(48px, 7vw, 100px);
+
+  line-height: .82;
+
+  letter-spacing: -.075em;
+
+  font-weight: 900;
+}
+
+.subjects-intro h2 span {
+  color: var(--blue);
+}
+
+.subjects-intro p {
+  max-width: 230px;
+
+  margin-top: 35px;
+
+  color: #777;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+.subjects-counter {
+  margin-top: 50px;
+
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  color: #777;
+}
+
+
+/* =========================================================
+   LIST
+========================================================= */
+
+.subjects-list {
+  padding-right: 6vw;
+
+  border-left:
+    1px solid rgba(255,255,255,.1);
+}
+
+
+.subject-row {
+  width: 100%;
+
+  min-height: 82px;
+
+  padding:
+    10px 0 10px 20px;
+
+  display: grid;
+
+  grid-template-columns:
+    35px
+    80px
+    1fr
+    35px;
+
+  align-items: center;
+
+  gap: 15px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,.1);
+
+  text-align: left;
+
+  transition:
+    background .35s ease,
+    padding .35s ease;
+}
+
+
+.subject-row:hover {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(21,87,255,.12),
+      transparent
+    );
+
+  padding-left: 30px;
+}
+
+
+.subject-number {
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  color: #777;
+}
+
+
+.subject-thumb {
+  width: 70px;
+  height: 48px;
+
+  background:
+    center / cover no-repeat;
+
+  filter:
+    grayscale(1)
+    brightness(.65);
+
+  transition:
+    filter .4s ease,
+    transform .4s ease;
+}
+
+.subject-row:hover .subject-thumb {
+  filter:
+    grayscale(.4)
+    brightness(.85);
+
+  transform:
+    scale(1.08);
+}
+
+
+.subject-name {
+  font-size: 11px;
+
+  font-weight: 500;
+
+  letter-spacing: .01em;
+}
+
+
+.subject-arrow {
+  font-size: 18px;
+
+  color: var(--blue);
+
+  transition:
+    transform .35s ease;
+}
+
+.subject-row:hover .subject-arrow {
+  transform:
+    translateX(8px);
+
+  filter:
+    drop-shadow(0 0 7px var(--blue));
+}
+
+
+/* =========================================================
+   RESOURCE SCREEN
+========================================================= */
+
+.resource-screen {
+  min-height: calc(100svh - 78px);
+
+  padding:
+    90px 5vw 50px;
+}
+
+
+.resource-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 40px;
+}
+
+.resource-back {
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  letter-spacing: .15em;
+
+  color: #777;
+}
+
+.resource-back:hover {
+  color: white;
+}
+
+
+.resource-main {
+  min-height: 430px;
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    110px
+    1fr
+    45%;
+
+  align-items: center;
+
+  border-bottom:
+    1px solid rgba(255,255,255,.12);
+
+  padding-bottom: 50px;
+}
+
+
+.resource-number {
+  font-size:
+    clamp(100px, 15vw, 220px);
+
+  font-weight: 900;
+
+  letter-spacing: -.12em;
+
+  line-height: .7;
+}
+
+
+.resource-information {
+  position: relative;
+  z-index: 5;
+
+  padding-left: 30px;
+}
+
+.resource-kicker {
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  color: var(--blue);
+
+  letter-spacing: .16em;
+}
+
+.resource-information h2 {
+  margin-top: 15px;
+
+  max-width: 500px;
+
+  font-size:
+    clamp(42px, 5vw, 75px);
+
+  line-height: .9;
+
+  letter-spacing: -.07em;
+}
+
+.resource-information p {
+  max-width: 300px;
+
+  margin-top: 25px;
+
+  color: #777;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+.resource-blue-line {
+  width: 45px;
+  height: 2px;
+
+  margin-top: 25px;
+
+  background: var(--blue);
+
+  box-shadow:
+    0 0 12px var(--blue);
+}
+
+
+.resource-image {
+  height: 390px;
+
+  background:
+    center / cover no-repeat;
+
+  filter:
+    grayscale(1)
+    brightness(.6);
+
+  position: relative;
+}
+
+.resource-image::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      #030303,
+      transparent 30%
+    );
+}
+
+
+.resource-tabs {
+  display: flex;
+
+  align-items: stretch;
+
+  margin-top: 30px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,.12);
+}
+
+
+.resource-tab {
+  flex: 1;
+
+  padding: 20px 15px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  font-family: var(--mono);
+
+  font-size: 8px;
+
+  letter-spacing: .08em;
+
+  color: #aaa;
+
+  border-right:
+    1px solid rgba(255,255,255,.1);
+
+  transition:
+    color .3s ease,
+    background .3s ease;
+}
+
+.resource-tab:hover {
+  color: white;
+
+  background:
+    rgba(21,87,255,.08);
+}
+
+.resource-tab span:last-child {
+  color: var(--blue);
+
+  font-size: 18px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .years-nav {
+    padding: 0 6vw;
+  }
+
+  .years-layout {
+    grid-template-columns: 1fr;
+
+    min-height:
+      calc(100svh - 70px);
+  }
+
+  .years-left {
+    min-height: 55svh;
+
+    padding:
+      9vh 6vw 5vh;
+
+    justify-content: flex-start;
+  }
+
+  .year-numbers {
+    width: 100%;
+
+    gap: 3px;
+  }
+
+  .year-number-item {
+    font-size: 22vw;
+  }
+
+  .year-info {
+    margin-top: 45px;
+  }
+
+  .year-next {
+    bottom: 25px;
+  }
+
+  .years-visual {
+    min-height: 45svh;
+
+    border-left: 0;
+
+    border-top:
+      1px solid rgba(255,255,255,.12);
+  }
+
+  .subjects-screen {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+
+    gap: 60px;
+  }
+
+  .subjects-intro {
+    padding:
+      80px 6vw 0;
+  }
+
+  .subjects-list {
+    padding:
+      0 6vw;
+
+    border-left: 0;
+  }
+
+  .subject-row {
+    grid-template-columns:
+      25px
+      60px
+      1fr
+      25px;
+
+    min-height: 72px;
+
+    gap: 9px;
+
+    padding-left: 0;
+  }
+
+  .subject-thumb {
+    width: 58px;
+    height: 42px;
+  }
+
+  .subject-row:hover {
+    padding-left: 8px;
+  }
+
+  .resource-screen {
+    padding:
+      90px 6vw 40px;
+  }
+
+  .resource-main {
+    grid-template-columns:
+      65px
+      1fr;
+
+    min-height: 420px;
+  }
+
+  .resource-number {
+    font-size: 80px;
+  }
+
+  .resource-information {
+    padding-left: 10px;
+  }
+
+  .resource-information h2 {
+    font-size: 40px;
+  }
+
+  .resource-image {
+    grid-column: 1 / -1;
+
+    height: 220px;
+
+    margin-top: 30px;
+  }
+
+  .resource-tabs {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resource-tab {
+    min-height: 60px;
+  }
+
+}
+
+/* TERM 01 / TERM 02 switch + files back (kept working) */
+.term-switch{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.term-switch-btn{border:1px solid rgba(255,255,255,.2);padding:12px 18px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#aaa;transition:.3s}
+.term-switch-btn.active{border-color:var(--blue);color:#fff;background:rgba(21,87,255,.14);box-shadow:0 0 22px rgba(21,87,255,.18)}
+#filesBack{margin-bottom:26px}
+.years-visual{cursor:pointer}
+/* keep years bar below the fixed nav */
+.years{padding-top:86px}
+@media(max-width:700px){.years{padding-top:70px}}
