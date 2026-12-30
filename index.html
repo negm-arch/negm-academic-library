@@ -171,26 +171,58 @@ main{position:relative;z-index:1;padding:34px 0 30px;perspective:1200px;min-heig
   background:linear-gradient(90deg,var(--o3),var(--o1),transparent);
   box-shadow:0 6px 18px #ff6a0066}
 
-/* ===== رف السنين ===== */
-.yg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(min-width:920px){.yg{grid-template-columns:repeat(4,1fr);gap:22px}}
-.yc{position:relative;display:block;width:100%;aspect-ratio:3/4.1;border-radius:30px 30px 30px 10px;
-  overflow:hidden;text-align:start;isolation:isolate;
+/* ===== رف السنين: كتب ثلاثية ===== */
+.yg{display:grid;grid-template-columns:1fr 1fr;gap:20px;perspective:1400px}
+@media(min-width:920px){.yg{grid-template-columns:repeat(4,1fr);gap:26px}}
+.yc{position:relative;display:block;width:100%;aspect-ratio:3/4.1;text-align:start;
+  background:none;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.book3d{position:absolute;inset:0;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.2,.9,.3,1.3)}
+.yc:hover .book3d,.yc:focus-visible .book3d{transform:rotateY(7deg) translateY(-10px)}
+/* جسم الورق الداخلي */
+.pages{position:absolute;inset:4px 10px 4px 3px;border-radius:6px 22px 22px 6px;overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg,#00000010 0 1px,transparent 1px 26px),
+    linear-gradient(105deg,#e8d3ac,#fff6e3 18%,#fdf1d7 55%,#e9d2a8);
+  box-shadow:inset -14px 0 24px #b98a4d55,inset 3px 0 8px #fff,inset 0 0 40px #d9b87844}
+.pages svg{position:absolute;inset:auto 8% 12%;width:84%;opacity:.55}
+.pages .pt{position:absolute;top:9%;inset-inline:0;text-align:center;color:#8a5a24;
+  font-family:'Aref Ruqaa',serif;font-size:1.05rem}
+/* سمك الصفحات على الطرف */
+.bookEdge{position:absolute;top:6px;bottom:6px;left:-7px;width:9px;border-radius:3px 0 0 3px;
+  background:repeating-linear-gradient(0deg,#fff3da 0 2px,#d9bd8a 2px 3px);
+  box-shadow:-4px 10px 18px #0009;transform:rotateY(-24deg);transform-origin:right}
+/* الغلاف */
+.coverF{position:absolute;inset:0;border-radius:10px 30px 30px 10px;overflow:hidden;isolation:isolate;
   background:linear-gradient(165deg,var(--c),#140702 88%);
-  border:1.5px solid #ff9a3d55;
-  box-shadow:0 34px 60px -22px #000d,0 14px 30px -14px var(--c);
-  transition:transform .45s cubic-bezier(.2,.9,.3,1.35),box-shadow .45s}
-.yc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
-  transition:transform .8s cubic-bezier(.2,.8,.25,1)}
-.yc::before{content:"";position:absolute;inset:0;z-index:-1;
+  border:1.5px solid #ff9a3d66;
+  box-shadow:0 34px 60px -22px #000d,0 14px 30px -14px var(--c),inset 6px 0 14px #0007;
+  transform-origin:right center;transform-style:preserve-3d;backface-visibility:hidden;
+  transition:transform .65s cubic-bezier(.25,.8,.3,1),box-shadow .65s;z-index:3}
+.coverF::before{content:"";position:absolute;top:0;bottom:0;right:0;width:16px;z-index:2;
+  background:linear-gradient(90deg,transparent,#0008 70%,#ffb25e55);pointer-events:none}
+.coverF img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.coverF .shade{position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,#0a04021f 30%,#0a0402b8 66%,#0a0402f2),
              linear-gradient(205deg,var(--c) 0%,transparent 52%)}
-.yc::after{content:"";position:absolute;inset:10px;border-radius:22px 22px 22px 7px;
+.coverF::after{content:"";position:absolute;inset:10px;border-radius:7px 22px 22px 7px;
   border:1.5px solid #ffffff38;pointer-events:none}
-.yc:hover,.yc:focus-visible{transform:translateY(-12px) rotate(-1deg);
-  box-shadow:0 48px 76px -24px #000,0 22px 44px -14px var(--c),0 0 0 1.5px var(--c)}
-.yc:hover img{transform:scale(1.1)}
-.yc.pull{transform:scale(1.07) rotateY(-16deg)}
+/* نص/ربع فتحة عند المرور أو اللمس */
+@media(hover:hover){.yc:hover .coverF,.yc:focus-visible .coverF{transform:rotateY(62deg);
+  box-shadow:26px 40px 60px -24px #000d,0 18px 36px -14px var(--c)}}
+.yc.peek .coverF{transform:rotateY(68deg)}
+/* صفحات بتتقلب عند الفتح الكامل */
+.flip{position:absolute;inset:4px 10px 4px 3px;border-radius:6px 22px 22px 6px;z-index:2;
+  background:linear-gradient(105deg,#e8d3ac,#fff8ec 22%,#fdf1d7 60%,#ecd6ab);
+  box-shadow:inset -12px 0 22px #b98a4d44,0 18px 34px #0008;
+  transform-origin:right center;backface-visibility:hidden;opacity:0;pointer-events:none;overflow:hidden}
+.flip svg{position:absolute;inset:auto 10% 14%;width:80%;opacity:.5}
+.yc.opening{z-index:5}
+.yc.opening .book3d{transform:scale(1.06)}
+.yc.opening .coverF{transform:rotateY(158deg);transition-duration:.85s}
+.yc.opening .flip{opacity:1;animation:pageFlip .62s cubic-bezier(.3,.7,.3,1) both}
+.yc.opening .flip.f2{animation-delay:.34s}.yc.opening .flip.f3{animation-delay:.68s}
+@keyframes pageFlip{0%{transform:rotateY(0)}100%{transform:rotateY(152deg);opacity:.25}}
 .yc .num{position:absolute;top:14px;inset-inline-start:18px;font-weight:900;
   font-size:clamp(2.6rem,7vw,3.6rem);line-height:1;color:#fff;
   text-shadow:0 8px 26px #000c,0 0 30px var(--c)}
@@ -318,7 +350,7 @@ footer{position:relative;z-index:1;margin-top:56px;padding:0 0 40px}
 #paperFx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;cursor:pointer;
   background:radial-gradient(ellipse 65% 50% at 50% 42%,#ff7a1a30,transparent 70%),#070302c9;
   backdrop-filter:blur(3px)}
-#paperFx .word{display:flex;gap:7px;direction:rtl;flex-wrap:wrap;justify-content:center;padding:18px}
+#paperFx .word{display:flex;gap:7px;direction:rtl;flex-wrap:nowrap;justify-content:center;padding:18px}
 #paperFx .sp{width:24px}
 .paper-letter{display:grid;place-items:center;width:58px;height:74px;
   background:linear-gradient(160deg,#fff8ec,#ffdfba);color:#3a1c05;
@@ -328,7 +360,7 @@ footer{position:relative;z-index:1;margin-top:56px;padding:0 0 40px}
 .paper-blank{position:absolute;width:44px;height:58px;border-radius:4px 14px 4px 4px;
   background:linear-gradient(160deg,#fff6e8,#ffd9ae);box-shadow:0 14px 30px #000a;opacity:.92;
   will-change:transform,opacity}
-@media(max-width:480px){.paper-letter{width:45px;height:58px;font-size:1.75rem}#paperFx .sp{width:15px}}
+@media(max-width:480px){.paper-letter{width:40px;height:54px;font-size:1.6rem}#paperFx .word{gap:5px}#paperFx .sp{width:12px}}
 
 @media(max-width:759px){
   .hbar{gap:8px;padding:10px 12px;border-radius:22px}
@@ -440,10 +472,13 @@ function render() {
   if (page === 'shelf') { flyLetters.last = null;
     app.innerHTML = `<section class="screen">${head('رف السنين', 'اختار <span class="grad">سنتك</span>', 'أربع سنين، كل سنة بعالمها وموادها وملفاتها. دوس على سنتك وادخل.')}
       <div class="yg">${YEARS.map((y, i) => `<button class="yc" style="--c:${y.color}" data-year="${i}" aria-label="${y.name}">
-        <img src="images/year${i + 1}.jpg" alt="" onerror="this.remove()">
+        <span class="book3d"><span class="bookEdge"></span>
+        <span class="pages"><span class="pt">${y.name}</span><svg viewBox='0 0 200 130' fill='none' stroke='#8a5a24' stroke-width='2'><path d='M30 105 L100 45 L170 105'/><path d='M48 105 V72 h104 v33'/><path d='M88 105 V82 h24 v23'/><rect x='58' y='80' width='16' height='16'/><rect x='126' y='80' width='16' height='16'/><path d='M14 112 h172' stroke-dasharray='4 5'/><circle cx='164' cy='30' r='13'/></svg></span>
+        <span class="flip f1"><svg viewBox='0 0 200 130' fill='none' stroke='#8a5a24' stroke-width='2'><path d='M30 105 L100 45 L170 105'/><path d='M48 105 V72 h104 v33'/><path d='M88 105 V82 h24 v23'/><rect x='58' y='80' width='16' height='16'/><rect x='126' y='80' width='16' height='16'/><path d='M14 112 h172' stroke-dasharray='4 5'/><circle cx='164' cy='30' r='13'/></svg></span><span class="flip f2"><svg viewBox='0 0 200 130' fill='none' stroke='#8a5a24' stroke-width='2'><path d='M30 105 L100 45 L170 105'/><path d='M48 105 V72 h104 v33'/><path d='M88 105 V82 h24 v23'/><rect x='58' y='80' width='16' height='16'/><rect x='126' y='80' width='16' height='16'/><path d='M14 112 h172' stroke-dasharray='4 5'/><circle cx='164' cy='30' r='13'/></svg></span><span class="flip f3"><svg viewBox='0 0 200 130' fill='none' stroke='#8a5a24' stroke-width='2'><path d='M30 105 L100 45 L170 105'/><path d='M48 105 V72 h104 v33'/><path d='M88 105 V82 h24 v23'/><rect x='58' y='80' width='16' height='16'/><rect x='126' y='80' width='16' height='16'/><path d='M14 112 h172' stroke-dasharray='4 5'/><circle cx='164' cy='30' r='13'/></svg></span>
+        <span class="coverF"><img src="images/year${i + 1}.jpg" alt="" onerror="this.remove()"><span class="shade"></span>
         <span class="num">${NUM[i]}<small>YEAR ${i + 1}</small></span>
         <span class="info"><b>${y.name}</b><span>${y.terms.flat().length} مادة في الترمين</span></span>
-        <span class="go">‹</span></button>`).join('')}</div></section>`;
+        <span class="go">‹</span></span></span></button>`).join('')}</div></section>`;
   } else if (page === 'y') {
     app.innerHTML = `<section class="screen">${back('shelf', 'كل السنين')}
       <div class="banner"><img src="images/year${+a + 1}.jpg" alt="" onerror="this.remove()">
@@ -507,11 +542,15 @@ function openFile(id, el) {
 $('#x').onclick = () => {
   $('#view').animate([{ transform: 'none' }, from], 350).onfinish = () => { $('#view').style.display = 'none'; $('#body').innerHTML = ''; };
 };
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.yc'); if (b) b.classList.add('peek');
+});
+document.addEventListener('pointerup', () => document.querySelectorAll('.yc.peek').forEach(b => setTimeout(() => b.classList.remove('peek'), 350)));
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-year]'); if (!t) return;
   const d = t.dataset;
   if (t.id === 'enter') { app.classList.add('open'); setTimeout(() => go('shelf'), 850); }
-  else if (d.year) { t.classList.add('pull'); setTimeout(() => go('y/' + d.year), 420); }
+  else if (d.year) { if (t.classList.contains('opening')) return; t.classList.add('opening'); const wait = matchMedia('(prefers-reduced-motion:reduce)').matches ? 60 : 1250; setTimeout(() => go('y/' + d.year), wait); }
   else if (d.go) go(d.go);
   else if (d.open) openFile(d.open, t);
   else if (d.star) {
