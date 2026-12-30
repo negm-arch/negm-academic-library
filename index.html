@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
-  />
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
 
   <title>NEGM — Academic Library</title>
+
+  <meta
+    name="description"
+    content="NEGM Academic Library — Architecture Department Academic Resource Platform"
+  >
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
-  />
+  >
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -23,359 +29,637 @@
 <body>
 
   <!-- =====================================================
-       GLOBAL CURSOR / LIGHT
-  ====================================================== -->
-
-  <div class="cursor-glow"></div>
-
-  <!-- =====================================================
        CINEMATIC OPENING
   ====================================================== -->
 
-  <section id="opening" class="opening">
+  <div id="opening">
 
-    <div class="opening-space">
+    <div class="opening-noise"></div>
 
-      <div class="opening-noise"></div>
+    <div class="opening-grid"></div>
 
-      <div class="opening-grid"></div>
+    <div class="opening-crosshair"></div>
 
-      <!-- distant point -->
+    <div class="opening-point"></div>
 
-      <div class="origin-point"></div>
+    <div class="opening-geometry">
 
-      <!-- architectural construction lines -->
+      <div class="geo-line geo-1"></div>
+      <div class="geo-line geo-2"></div>
+      <div class="geo-line geo-3"></div>
+      <div class="geo-line geo-4"></div>
 
-      <div class="construction c1"></div>
-      <div class="construction c2"></div>
-      <div class="construction c3"></div>
-      <div class="construction c4"></div>
+      <div class="geo-square"></div>
 
-      <div class="construction-circle"></div>
+      <div class="geo-circle"></div>
 
-      <!-- light beam -->
+    </div>
 
-      <div class="energy-beam">
-        <div class="beam-core"></div>
-        <div class="beam-bloom"></div>
-        <div class="beam-tail"></div>
-      </div>
+    <div class="neon-beam beam-1"></div>
+    <div class="neon-beam beam-2"></div>
 
-      <!-- =================================================
-           ARCHITECTURAL N
-      ================================================== -->
+    <div class="opening-n">
+      <span class="n-line n-left"></span>
+      <span class="n-line n-diagonal"></span>
+      <span class="n-line n-right"></span>
+    </div>
 
-      <div class="n-stage">
+    <div class="opening-n-glow"></div>
 
-        <svg
-          class="architectural-n"
-          viewBox="0 0 1000 1000"
-          preserveAspectRatio="xMidYMid meet"
-        >
+    <div class="opening-brand">
 
-          <!-- depth / back structure -->
-
-          <g class="n-depth">
-
-            <path d="M180 170 L180 830"/>
-            <path d="M300 170 L300 830"/>
-
-            <path d="M700 170 L700 830"/>
-            <path d="M820 170 L820 830"/>
-
-            <path d="M180 170 L820 830"/>
-
-          </g>
-
-          <!-- actual N -->
-
-          <g class="n-main">
-
-            <path class="n-left"
-                  d="M180 830 L180 170"/>
-
-            <path class="n-diagonal"
-                  d="M180 170 L820 830"/>
-
-            <path class="n-right"
-                  d="M820 830 L820 170"/>
-
-          </g>
-
-          <!-- structural intersections -->
-
-          <g class="n-cross">
-
-            <circle cx="180" cy="170" r="8"/>
-            <circle cx="180" cy="830" r="8"/>
-            <circle cx="820" cy="170" r="8"/>
-            <circle cx="820" cy="830" r="8"/>
-
-          </g>
-
-        </svg>
-
-        <div class="n-shadow"></div>
-
-      </div>
-
-      <!-- NEGM -->
-
-      <div class="opening-wordmark">
+      <div class="opening-negm">
         <span>N</span>
-        <span class="blue-letter">E</span>
-        <span>GM</span>
+        <span class="blue-e">E</span>
+        <span>G</span>
+        <span>M</span>
       </div>
 
       <div class="opening-subtitle">
-        ARCHITECTURAL KNOWLEDGE SYSTEM
-      </div>
-
-      <div class="opening-counter">
-        <span>001</span>
-        <span>/</span>
-        <span>004</span>
+        ACADEMIC LIBRARY
       </div>
 
     </div>
 
-  </section>
+    <div class="opening-bottom">
+
+      <span>ARCHITECTURE DEPARTMENT</span>
+
+      <span>EST. 2026</span>
+
+      <span>01—04</span>
+
+    </div>
+
+    <button
+      class="opening-skip"
+      id="openingSkip"
+      type="button"
+    >
+      SKIP <span>→</span>
+    </button>
+
+  </div>
 
 
   <!-- =====================================================
-       MAIN EXPERIENCE
+       APP
   ====================================================== -->
 
-  <main id="site" class="site hidden">
+  <main id="app">
 
-    <!-- NAV -->
+    <!-- GLOBAL HEADER -->
 
-    <header class="nav">
+    <header class="global-header">
 
-      <div class="nav-logo">
-        <strong>NEGM</strong>
-        <span>ACADEMIC LIBRARY</span>
+      <button
+        class="global-logo"
+        id="logoHome"
+        aria-label="NEGM Home"
+      >
+        NEGM
+      </button>
+
+      <div class="header-center">
+        ACADEMIC LIBRARY
       </div>
 
-      <button class="nav-menu" id="menuButton">
-        <span>MENU</span>
-        <i></i>
+      <button
+        class="menu-button"
+        id="menuButton"
+      >
+        <span></span>
+        <span></span>
       </button>
 
     </header>
 
 
-    <!-- =================================================
-         HERO
-    ================================================== -->
+    <!-- ===================================================
+         HOME
+    ==================================================== -->
 
-    <section id="hero" class="hero scene">
+    <section
+      id="home"
+      class="page active-page"
+    >
 
-      <div class="hero-image"></div>
+      <div class="home-blue-line"></div>
 
-      <div class="hero-dark"></div>
+      <div class="home-content">
 
-      <div class="hero-lines">
-
-        <div class="hero-frame frame-a"></div>
-        <div class="hero-frame frame-b"></div>
-        <div class="hero-axis axis-x"></div>
-        <div class="hero-axis axis-y"></div>
-
-        <div class="hero-circle"></div>
-
-      </div>
-
-      <div class="hero-content">
-
-        <div class="eyebrow">
-          <span>001</span>
-          <span>/</span>
-          <span>ACADEMIC RESOURCE PLATFORM</span>
+        <div class="home-kicker">
+          ARCHITECTURE DEPARTMENT / DIGITAL ARCHIVE
         </div>
 
         <h1>
-          <span>ARCHITECTURE</span>
-          <strong>KNOWLEDGE.</strong>
+
+          <span>ACADEMIC</span>
+
+          <span class="outline-word">
+            LIBRARY
+          </span>
+
         </h1>
 
-        <p>
-          Your architecture knowledge,
-          organized into one digital environment.
+        <p class="home-description">
+
+          A centralized academic resource platform
+          for architecture students — from
+          <strong>Year 01</strong> to
+          <strong>Year 04</strong>.
+
         </p>
 
-        <button class="explore-button" id="exploreButton">
-          <span>EXPLORE LIBRARY</span>
-          <b>→</b>
+        <button
+          class="primary-button"
+          id="exploreButton"
+        >
+          <span>EXPLORE ACADEMIC LIBRARY</span>
+          <b>↗</b>
         </button>
 
       </div>
 
-      <div class="hero-bottom">
 
-        <span>NEGM / ACADEMIC LIBRARY</span>
+      <div class="home-architecture">
 
-        <span>
-          SCROLL
-          <b>↓</b>
-        </span>
+        <div class="home-image"></div>
+
+        <div class="home-plan-lines">
+
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </div>
+
+        <div class="home-dimension dimension-1">
+          2300
+        </div>
+
+        <div class="home-dimension dimension-2">
+          4500
+        </div>
+
+        <div class="home-coordinate">
+          31°02' / 30°28'
+        </div>
+
+      </div>
+
+
+      <div class="home-bottom">
+
+        <div>
+          <span class="blue-dot"></span>
+          04 ACADEMIC YEARS
+        </div>
+
+        <div>
+          08 RESOURCE TYPES
+        </div>
+
+        <div>
+          ONE DIGITAL LIBRARY
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- =================================================
+    <!-- ===================================================
          YEARS
-    ================================================== -->
+    ==================================================== -->
 
-    <section id="years" class="years scene">
+    <section
+      id="years"
+      class="page"
+    >
 
-  <div class="years-nav">
-    <div class="mini-logo">NEGM</div>
+      <div class="section-top">
 
-    <div class="years-nav-title">
-      ACADEMIC JOURNEY
-    </div>
-
-    <div class="years-counter">
-      01 / 04
-    </div>
-  </div>
-
-  <div class="years-layout">
-
-    <div class="years-left">
-
-      <div class="years-kicker">
-        ACADEMIC JOURNEY
-      </div>
-
-      <div class="year-numbers" id="yearNumbers"></div>
-
-      <div class="year-info">
-
-        <div class="year-info-title" id="activeYearTitle">
-          FIRST YEAR
+        <div class="section-label">
+          NEGM / ACADEMIC JOURNEY
         </div>
 
-        <div class="year-blue-line"></div>
-
-        <p id="activeYearDescription">
-          Foundation, drawing, design and the first steps into architectural thinking.
-        </p>
+        <div
+          class="section-counter"
+          id="yearCounter"
+        >
+          01 / 04
+        </div>
 
       </div>
 
-      <button class="year-next" id="yearNext">
-        NEXT <span>→</span>
-      </button>
 
-    </div>
+      <div class="years-layout">
 
+        <div class="years-copy">
 
-    <div class="years-visual">
+          <div class="tiny-label">
+            SELECT ACADEMIC YEAR
+          </div>
 
-      <div class="year-visual-image" id="yearVisualImage"></div>
-
-      <div class="year-visual-overlay"></div>
-
-      <div class="year-visual-grid"></div>
-
-      <div class="year-visual-blue"></div>
-
-    </div>
-
-  </div>
-
-</section>
+          <div
+            class="giant-years"
+            id="giantYears"
+          ></div>
 
 
-    <!-- =================================================
-         DYNAMIC ACADEMIC SPACE
-    ================================================== -->
+          <div class="year-details">
 
-    <section id="academic" class="academic scene hidden">
+            <div
+              class="year-title"
+              id="yearTitle"
+            >
+              FIRST YEAR
+            </div>
 
-      <div class="academic-top">
+            <div class="blue-rule"></div>
 
-        <button id="backToYears" class="back-button">
+            <p id="yearDescription">
+              Foundation and introduction to architectural thinking.
+            </p>
+
+          </div>
+
+
+          <button
+            class="small-action"
+            id="yearEnter"
+          >
+            ENTER YEAR
+            <span>→</span>
+          </button>
+
+        </div>
+
+
+        <div class="years-image-wrap">
+
+          <div
+            class="years-image"
+            id="yearsImage"
+          ></div>
+
+          <div class="image-shade"></div>
+
+          <div class="architectural-frame"></div>
+
+          <div class="image-index">
+            01 — 04
+          </div>
+
+          <div class="image-coordinate">
+            ACADEMIC / 2026
+          </div>
+
+          <div class="blue-beam-year"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         TERMS
+    ==================================================== -->
+
+    <section
+      id="terms"
+      class="page"
+    >
+
+      <div class="section-top">
+
+        <div class="section-label">
+          NEGM / ACADEMIC YEAR
+        </div>
+
+        <button
+          class="back-button"
+          id="termsBack"
+        >
           ← YEARS
         </button>
 
-        <div id="academicLabel"></div>
+      </div>
+
+
+      <div class="terms-layout">
+
+        <div class="terms-intro">
+
+          <div class="tiny-label">
+            ACADEMIC STRUCTURE
+          </div>
+
+          <div
+            class="term-year-number"
+            id="termYearNumber"
+          >
+            01
+          </div>
+
+          <h2 id="termYearTitle">
+            FIRST YEAR
+          </h2>
+
+          <p>
+            Choose an academic term
+            to access the subjects
+            and resources inside it.
+          </p>
+
+        </div>
+
+
+        <div
+          class="terms-list"
+          id="termsList"
+        ></div>
 
       </div>
 
-      <div id="academicContent"></div>
+    </section>
+
+
+    <!-- ===================================================
+         SUBJECTS
+    ==================================================== -->
+
+    <section
+      id="subjects"
+      class="page"
+    >
+
+      <div class="section-top">
+
+        <div class="section-label">
+          NEGM / SUBJECTS
+        </div>
+
+        <button
+          class="back-button"
+          id="subjectsBack"
+        >
+          ← TERMS
+        </button>
+
+      </div>
+
+
+      <div class="subjects-layout">
+
+        <div class="subjects-intro">
+
+          <div class="tiny-label">
+            SELECT SUBJECT
+          </div>
+
+          <div class="subjects-title">
+            EXPLORE
+            <span>SUBJECTS</span>
+          </div>
+
+          <p>
+            All academic subjects are organized
+            by year, term and discipline.
+          </p>
+
+          <div class="structure-path">
+            YEAR → TERM → SUBJECT
+          </div>
+
+        </div>
+
+
+        <div
+          class="subjects-list"
+          id="subjectsList"
+        ></div>
+
+      </div>
 
     </section>
 
+
+    <!-- ===================================================
+         SUBJECT RESOURCES
+    ==================================================== -->
+
+    <section
+      id="resources"
+      class="page"
+    >
+
+      <div class="section-top">
+
+        <div class="section-label">
+          NEGM / SUBJECT RESOURCE
+        </div>
+
+        <button
+          class="back-button"
+          id="resourcesBack"
+        >
+          ← SUBJECTS
+        </button>
+
+      </div>
+
+
+      <div class="resource-hero">
+
+        <div class="resource-number">
+          01
+        </div>
+
+        <div class="resource-info">
+
+          <div
+            class="tiny-label"
+            id="resourceYear"
+          >
+            YEAR 01
+          </div>
+
+          <h2 id="resourceSubject">
+            ARCHITECTURAL DESIGN
+          </h2>
+
+          <div class="blue-rule"></div>
+
+          <p id="resourceDescription">
+            Academic resources and learning materials.
+          </p>
+
+        </div>
+
+
+        <div
+          class="resource-image"
+          id="resourceImage"
+        ></div>
+
+      </div>
+
+
+      <div
+        class="resource-list"
+        id="resourceList"
+      ></div>
+
+    </section>
+
+
+    <!-- ===================================================
+         RESOURCE VIEWER
+    ==================================================== -->
+
+    <section
+      id="viewer"
+      class="viewer hidden"
+    >
+
+      <div class="viewer-top">
+
+        <div class="viewer-brand">
+          NEGM
+        </div>
+
+        <button
+          id="viewerClose"
+          class="viewer-close"
+        >
+          CLOSE ×
+        </button>
+
+      </div>
+
+
+      <div class="viewer-content">
+
+        <div
+          class="viewer-title"
+          id="viewerTitle"
+        >
+          RESOURCE
+        </div>
+
+        <div
+          class="viewer-frame"
+          id="viewerFrame"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         GLOBAL SEARCH
+    ==================================================== -->
+
+    <div
+      id="searchOverlay"
+      class="search-overlay hidden"
+    >
+
+      <div class="search-inner">
+
+        <button
+          class="search-close"
+          id="searchClose"
+        >
+          CLOSE ×
+        </button>
+
+        <div class="tiny-label">
+          SEARCH ACADEMIC LIBRARY
+        </div>
+
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="SEARCH SUBJECT / RESOURCE / YEAR..."
+          autocomplete="off"
+        >
+
+        <div
+          id="searchResults"
+          class="search-results"
+        ></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         MENU
+    ==================================================== -->
+
+    <div
+      id="menuOverlay"
+      class="menu-overlay hidden"
+    >
+
+      <div class="menu-inner">
+
+        <div class="menu-head">
+
+          <div class="menu-logo">
+            NEGM
+          </div>
+
+          <button
+            id="menuClose"
+          >
+            CLOSE ×
+          </button>
+
+        </div>
+
+        <nav>
+
+          <button data-page="home">
+            HOME
+          </button>
+
+          <button data-page="years">
+            YEARS 01—04
+          </button>
+
+          <button id="menuSearch">
+            SEARCH
+          </button>
+
+        </nav>
+
+        <div class="menu-footer">
+          ARCHITECTURE DEPARTMENT / ACADEMIC LIBRARY
+        </div>
+
+      </div>
+
+    </div>
 
   </main>
 
 
-  <!-- =====================================================
-       MENU
-  ====================================================== -->
-
-  <div id="menuPanel" class="menu-panel">
-
-    <button id="menuClose">CLOSE ×</button>
-
-    <div class="menu-inner">
-
-      <small>NEGM / NAVIGATION</small>
-
-      <button data-scroll="hero">HOME</button>
-      <button data-scroll="years">YEARS</button>
-
-    </div>
-
-  </div>
-
-
-  <!-- =====================================================
-       RESOURCE VIEWER
-  ====================================================== -->
-
-  <div id="viewer" class="viewer">
-
-    <button id="viewerClose">CLOSE ×</button>
-
-    <div class="viewer-content">
-
-      <div class="viewer-label" id="viewerLabel"></div>
-
-      <iframe id="pdfViewer"></iframe>
-
-      <img id="imageViewer" alt="Resource">
-
-      <div id="emptyViewer">
-        RESOURCE PREVIEW
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- =====================================================
-       SCRIPTS
-  ====================================================== -->
+  <!-- GSAP -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+  ></script>
 
   <script src="data.js"></script>
-
-  <!-- GSAP -->
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js">
-  </script>
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js">
-  </script>
-
   <script src="app.js"></script>
 
 </body>

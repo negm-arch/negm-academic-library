@@ -1,1176 +1,1347 @@
-/* ============================================================
+/* =========================================================
    NEGM ACADEMIC LIBRARY
-   CINEMATIC EXPERIENCE ENGINE
-============================================================ */
+   APPLICATION ENGINE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
+
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
 
-/* ============================================================
-   GLOBAL
-============================================================ */
+  /* =======================================================
+     GSAP
+  ======================================================= */
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-
-const opening = $("#opening");
-const site = $("#site");
-
-let currentYear = null;
-let currentTerm = null;
-let currentSubject = null;
-let currentTermIndex = 0;
+  const gs = window.gsap || null;
 
 
-/* ============================================================
-   SAFE DATA READER
-============================================================ */
+  /* =======================================================
+     DATA ADAPTER
+  ======================================================= */
 
-function getLibraryData() {
+  function getRootData() {
 
-  /*
-    يحاول قراءة أشهر أشكال data.js
-    بدون ما نغير الملف الأصلي.
-  */
+    if (typeof libraryData !== "undefined")
+      return libraryData;
 
-  if (window.libraryData) return window.libraryData;
-  if (window.data) return window.data;
-  if (window.NEGMDATA) return window.NEGMDATA;
+    if (typeof data !== "undefined")
+      return data;
 
-  return {
-    years: []
-  };
-}
+    if (typeof academicData !== "undefined")
+      return academicData;
 
-const library = getLibraryData();
-
-
-/* ============================================================
-   GSAP
-============================================================ */
-
-const gs = window.gsap;
-if (gs && window.ScrollToPlugin) gs.registerPlugin(window.ScrollToPlugin);
-
-
-/* ============================================================
-   CURSOR LIGHT
-============================================================ */
-
-const cursor = $(".cursor-glow");
-
-if (window.innerWidth > 700) {
-
-  window.addEventListener("mousemove", (e) => {
-
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
-    cursor.style.opacity = "1";
-
-  });
-
-}
-
-
-/* ============================================================
-   OPENING
-============================================================ */
-
-function playOpening() {
-
-  if (!gs) {
-    finishOpening();
-    return;
+    return {};
   }
 
-  const tl = gs.timeline({
-    defaults: {
-      ease: "power3.inOut"
-    }
-  });
-
-
-  /*
-    RESET
-  */
-
-  gs.set(".opening-space", {
-    scale: 1.5,
-    rotationX: 0,
-    rotationY: 0
-  });
-
-  gs.set(".origin-point", {
-    opacity: 0,
-    scale: 0
-  });
-
-  gs.set(".opening-grid", {
-    opacity: 0
-  });
-
-  gs.set(".construction", {
-    opacity: 0,
-    scaleX: 0
-  });
-
-  gs.set(".construction-circle", {
-    opacity: 0,
-    scale: .2
-  });
-
-  gs.set(".n-stage", {
-    opacity: 0,
-    scale: .2,
-    rotationX: 22,
-    rotationY: -15
-  });
-
-  gs.set(".n-main path", {
-    strokeDasharray: 2200,
-    strokeDashoffset: 2200
-  });
-
-  gs.set(".n-depth path", {
-    opacity: 0
-  });
-
-  gs.set(".energy-beam", {
-    opacity: 0,
-    x: -1100
-  });
-
-  gs.set(".opening-wordmark", {
-    opacity: 0,
-    scale: .75
-  });
-
-  gs.set(".opening-subtitle", {
-    opacity: 0,
-    y: 20
-  });
-
-  gs.set(".opening-counter", {
-    opacity: 0
-  });
-
-
-  /* ========================================================
-     01 — VOID
-  ======================================================== */
-
-  tl.to(".opening-space", {
-    scale: 1,
-    duration: 1.2,
-    ease: "power4.out"
-  });
-
-
-  /* ========================================================
-     02 — POINT
-  ======================================================== */
-
-  tl.to(".origin-point", {
-    opacity: 1,
-    scale: 1,
-    duration: .35,
-
-    boxShadow:
-      "0 0 8px white, 0 0 25px #1557ff, 0 0 70px #1557ff"
-  });
-
-
-  tl.to(".origin-point", {
-    scale: 12,
-    opacity: .35,
-    duration: .7,
-    ease: "power2.out"
-  });
-
-
-  /* ========================================================
-     03 — ARCHITECTURE EMERGES
-  ======================================================== */
-
-  tl.to(".opening-grid", {
-    opacity: .7,
-    duration: .7
-  }, "-=.3");
-
-  tl.to(".construction", {
-    opacity: 1,
-    scaleX: 1,
-    duration: .8,
-    stagger: .12
-  }, "-=.4");
-
-  tl.to(".construction-circle", {
-    opacity: 1,
-    scale: 1,
-    duration: 1
-  }, "-=.6");
-
-
-  /* ========================================================
-     04 — N ENTERS FROM DEPTH
-  ======================================================== */
-
-  tl.to(".n-stage", {
-    opacity: 1,
-    scale: .72,
-    rotationX: 8,
-    rotationY: -5,
-    duration: 1.2,
-    ease: "power4.out"
-  });
-
-
-  /* ========================================================
-     N DRAW
-  ======================================================== */
-
-  tl.to(".n-depth path", {
-    opacity: 1,
-    duration: .4,
-    stagger: .08
-  });
-
-  tl.to(".n-main path", {
-    strokeDashoffset: 0,
-    duration: 1.5,
-    stagger: .18,
-    ease: "power2.inOut"
-  }, "-=.3");
-
-
-  /* ========================================================
-     05 — LIGHT BEAM
-  ======================================================== */
-
-  tl.set(".energy-beam", {
-    opacity: 1,
-    x: -1100
-  });
-
-  tl.to(".energy-beam", {
-    x: 1100,
-    duration: 1.25,
-    ease: "power2.inOut"
-  });
-
-
-  /*
-    ثانية أقصر من الشعاع
-    عشان الإحساس يبقى حي مش static
-  */
-
-  tl.to(".energy-beam", {
-    x: -900,
-    duration: .8,
-    ease: "power3.inOut"
-  });
-
-  tl.to(".energy-beam", {
-    x: 900,
-    duration: .9,
-    ease: "power2.inOut"
-  });
-
-
-  /* ========================================================
-     06 — N FLARES
-  ======================================================== */
-
-  tl.to(".n-main path", {
-    filter:
-      "drop-shadow(0 0 5px white) drop-shadow(0 0 25px #1557ff) drop-shadow(0 0 65px rgba(21,87,255,.95))",
-    duration: .25
-  });
 
-  tl.to(".n-main path", {
-    filter:
-      "drop-shadow(0 0 3px white) drop-shadow(0 0 12px #1557ff) drop-shadow(0 0 30px rgba(21,87,255,.8))",
-    duration: .6
-  });
+  const DATA = getRootData();
 
 
-  /* ========================================================
-     07 — CAMERA DIVE
-  ======================================================== */
+  function getYears() {
 
-  tl.to(".opening-space", {
-    scale: 4.5,
-    rotationX: -5,
-    rotationY: 5,
-    duration: 1.4,
-    ease: "power4.in"
-  });
+    return (
+      DATA.years ||
+      DATA.year ||
+      DATA.academicYears ||
+      []
+    );
+  }
 
-  tl.to(".n-stage", {
-    scale: 1.3,
-    duration: 1.2,
-    ease: "power4.in"
-  }, "<");
 
+  function getTerms(year) {
 
-  /* ========================================================
-     08 — NEGM
-  ======================================================== */
+    return (
+      year.terms ||
+      year.semesters ||
+      year.termsList ||
+      []
+    );
+  }
 
-  tl.set(".n-stage", {
-    opacity: 0
-  });
 
-  tl.to(".opening-wordmark", {
-    opacity: 1,
-    scale: 1,
-    duration: .9,
-    ease: "power4.out"
-  });
+  function getSubjects(term) {
 
-  tl.to(".opening-wordmark", {
-    filter:
-      "drop-shadow(0 0 18px rgba(21,87,255,.2))",
-    duration: .3
-  });
+    return (
+      term.subjects ||
+      term.courses ||
+      term.materials ||
+      []
+    );
+  }
 
 
-  /* ========================================================
-     09 — SUBTITLE
-  ======================================================== */
+  const SECTION_TITLES = {
+    "محاضرات": "LECTURES",
+    "كتب PDF": "BOOKS & PDF",
+    "صور": "IMAGES",
+    "رسومات": "DRAWINGS",
+    "ملخصات": "SUMMARIES",
+    "امتحانات سابقة": "PREVIOUS EXAMS",
+    "مراجع": "REFERENCES",
+    "تمارين": "EXERCISES"
+  };
 
-  tl.to(".opening-subtitle", {
-    opacity: 1,
-    y: 0,
-    duration: .7
-  });
-
-
-  tl.to(".opening-counter", {
-    opacity: 1,
-    duration: .5
-  });
-
-
-  /* ========================================================
-     10 — FINAL PULL BACK
-  ======================================================== */
+  function getResources(subject) {
 
-  tl.to(".opening-space", {
-    scale: .9,
-    duration: 1,
-    ease: "power3.out"
-  });
+    const resources =
+      subject.sections ||
+      subject.resources ||
+      subject.categories ||
+      subject.files ||
+      [];
 
+    if (Array.isArray(resources))
+      return resources;
 
-  /* ========================================================
-     11 — TRANSITION TO SITE
-  ======================================================== */
+    return Object.entries(resources).map(
+      ([key, value]) => ({
+        title: SECTION_TITLES[key] || key,
+        name: key,
+        items: Array.isArray(value) ? value : []
+      })
+    );
+  }
 
-  tl.to(".opening", {
-    opacity: 0,
-    duration: 1.1,
-    ease: "power2.inOut",
 
-    onComplete: finishOpening
-  });
+  function normalizeTitle(object, fallback) {
 
-}
+    if (!object)
+      return fallback;
 
+    return (
+      object.title ||
+      object.name ||
+      object.label ||
+      fallback
+    );
+  }
 
-function finishOpening() {
 
-  opening.style.display = "none";
+  function imageForYear(index) {
 
-  site.classList.remove("hidden");
+    return `images/year${index + 1}.jpg`;
 
-  document.body.style.overflowY = "auto";
+  }
 
-  animateHero();
 
-}
+  function getSubjectImage(subject, yearIndex) {
 
-
-/* ============================================================
-   HERO
-============================================================ */
-
-function animateHero() {
-
-  if (!gs) return;
-
-  const tl = gs.timeline();
-
-  gs.from(".hero-image", {
-    scale: 1.28,
-    duration: 2.2,
-    ease: "power4.out"
-  });
-
-  gs.from(".hero-frame", {
-    scale: 1.25,
-    opacity: 0,
-    duration: 1.5,
-    stagger: .2,
-    ease: "power3.out"
-  });
-
-  gs.from(".hero-circle", {
-    scale: .2,
-    opacity: 0,
-    duration: 1.3,
-    ease: "power4.out"
-  });
-
-  gs.from(".eyebrow", {
-    y: 35,
-    opacity: 0,
-    duration: .8,
-    delay: .3
-  });
-
-  gs.from(".hero h1 span", {
-    yPercent: 110,
-    opacity: 0,
-    duration: 1.1,
-    stagger: .15,
-    ease: "power4.out",
-    delay: .45
-  });
-
-  gs.from(".hero-content p", {
-    y: 25,
-    opacity: 0,
-    duration: .8,
-    delay: .8
-  });
-
-  gs.from(".explore-button", {
-    y: 20,
-    opacity: 0,
-    duration: .7,
-    delay: 1
-  });
-
-}
-
-
-/* ============================================================
-   HERO PARALLAX
-============================================================ */
-
-window.addEventListener("scroll", () => {
-
-  const hero = $("#hero");
-
-  if (!hero) return;
-
-  const rect = hero.getBoundingClientRect();
-
-  const progress =
-    Math.max(
-      -1,
-      Math.min(
-        1,
-        -rect.top / window.innerHeight
-      )
+    return (
+      subject.image ||
+      subject.img ||
+      subject.thumbnail ||
+      imageForYear(yearIndex)
     );
 
-  const image = $(".hero-image");
+  }
 
-  if (image) {
 
-    image.style.transform =
-      `scale(${1.12 + progress * .12})
-       translate3d(0, ${progress * -50}px, 0)`;
+  /* =======================================================
+     FALLBACK DATA
+  ======================================================= */
+
+  function fallbackYears() {
+
+    return [
+
+      {
+        number: "01",
+        title: "FIRST YEAR",
+        description:
+          "Foundation, architectural drawing, design principles and the first steps into architectural thinking.",
+        image: "images/year1.jpg",
+        terms: [
+          {
+            title: "TERM 01",
+            subjects: []
+          },
+          {
+            title: "TERM 02",
+            subjects: []
+          }
+        ]
+      },
+
+      {
+        number: "02",
+        title: "SECOND YEAR",
+        description:
+          "Developing spatial thinking, architectural composition and design methodology.",
+        image: "images/year2.jpg",
+        terms: [
+          {
+            title: "TERM 01",
+            subjects: []
+          },
+          {
+            title: "TERM 02",
+            subjects: []
+          }
+        ]
+      },
+
+      {
+        number: "03",
+        title: "THIRD YEAR",
+        description:
+          "Advanced architectural design, construction systems and architectural technologies.",
+        image: "images/year3.jpg",
+        terms: [
+          {
+            title: "TERM 01",
+            subjects: []
+          },
+          {
+            title: "TERM 02",
+            subjects: []
+          }
+        ]
+      },
+
+      {
+        number: "04",
+        title: "FOURTH YEAR",
+        description:
+          "Advanced professional architectural thinking, research and integrated design.",
+        image: "images/year4.jpg",
+        terms: [
+          {
+            title: "TERM 01",
+            subjects: []
+          },
+          {
+            title: "TERM 02",
+            subjects: []
+          }
+        ]
+      }
+
+    ];
 
   }
 
-  $$(".hero-frame").forEach((frame, i) => {
 
-    frame.style.transform =
-      `rotate(${-4 + progress * (i ? 3 : -2)}deg)
-       translate3d(${progress * (i ? -50 : 40)}px,0,0)`;
-
-  });
-
-});
+  let years =
+    getYears().length
+      ? getYears()
+      : fallbackYears();
 
 
-/* ============================================================
-   YEARS DATA
-============================================================ */
+  /* =======================================================
+     STATE
+  ======================================================= */
 
-function getYears() {
+  let currentYearIndex = 0;
 
-  let years = library.years || [];
+  let currentTermIndex = 0;
 
-  if (!Array.isArray(years)) {
+  let currentSubjectIndex = 0;
 
-    if (typeof years === "object") {
-      years = Object.values(years);
-    } else {
-      years = [];
-    }
+  let currentYear = years[0];
 
-  }
+  let currentTerm = null;
 
-  return years;
-}
+  let currentSubject = null;
 
 
-/* ============================================================
-   YEARS RENDER
-============================================================ */
+  /* =======================================================
+     PAGE SYSTEM
+  ======================================================= */
 
-function renderYears() {
-
-  const years = getYears();
-
-  const fallbackYears = [
-    {
-      number: "01",
-      title: "FIRST YEAR",
-      description:
-        "Foundation, drawing, design and the first steps into architectural thinking.",
-      image: "images/year1.jpg"
-    },
-    {
-      number: "02",
-      title: "SECOND YEAR",
-      description:
-        "Developing architectural thinking, composition and spatial design.",
-      image: "images/year2.jpg"
-    },
-    {
-      number: "03",
-      title: "THIRD YEAR",
-      description:
-        "Advanced architectural design, construction and architectural systems.",
-      image: "images/year3.jpg"
-    },
-    {
-      number: "04",
-      title: "FOURTH YEAR",
-      description:
-        "Professional architectural thinking, research and advanced design.",
-      image: "images/year4.jpg"
-    }
+  const pages = [
+    "home",
+    "years",
+    "terms",
+    "subjects",
+    "resources"
   ];
 
-  const source =
-    years.length ? years : fallbackYears;
+
+  function showPage(id) {
+
+    pages.forEach(page => {
+
+      const element =
+        document.getElementById(page);
+
+      if (!element)
+        return;
+
+      element.classList.toggle(
+        "active-page",
+        page === id
+      );
+
+    });
 
 
-  const numbers =
-    $("#yearNumbers");
-
-  numbers.innerHTML =
-    source.map((year, index) => {
-
-      const number =
-        String(
-          year.number ||
-          index + 1
-        ).padStart(2, "0");
-
-      return `
-        <button
-          class="year-number-item ${index === 0 ? "active" : ""}"
-          data-year-index="${index}"
-        >
-          ${number}
-        </button>
-      `;
-
-    }).join("");
-
-
-  function activateYear(index) {
-
-    const year =
-      source[index];
-
-    if (!year) return;
-
-    currentYear =
-      year;
-
-    currentYear.index =
-      index;
-
-
-    $$(".year-number-item")
-      .forEach((item, i) => {
-
-        item.classList.toggle(
-          "active",
-          i === index
-        );
-
-      });
-
-
-    const image =
-      year.image ||
-      year.img ||
-      `images/year${index + 1}.jpg`;
-
-
-    const visual =
-      $("#yearVisualImage");
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
 
     if (gs) {
 
-      gs.to(visual, {
-        opacity: 0,
-        scale: 1.14,
-        duration: .3,
+      const target =
+        document.getElementById(id);
 
-        onComplete: () => {
+      gs.fromTo(
+        target,
+        {
+          opacity: 0,
+          scale: .96,
+          y: 30
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: .8,
+          ease: "power4.out"
+        }
+      );
 
-          visual.style.backgroundImage =
-            `url("${image}")`;
+    }
 
-          gs.to(visual, {
-            opacity: 1,
-            scale: 1.08,
-            duration: .8,
-            ease: "power4.out"
-          });
+  }
+
+
+  /* =======================================================
+     HOME
+  ======================================================= */
+
+  function openHome() {
+
+    showPage("home");
+
+  }
+
+
+  /* =======================================================
+     YEARS
+  ======================================================= */
+
+  function renderYears() {
+
+    const container =
+      $("#giantYears");
+
+    container.innerHTML =
+      years.map((year, index) => {
+
+        const number =
+          String(
+            year.number ||
+            index + 1
+          ).padStart(2, "0");
+
+        return `
+          <button
+            class="year-number ${index === currentYearIndex ? "active" : ""}"
+            data-index="${index}"
+          >
+            ${number}
+          </button>
+        `;
+
+      }).join("");
+
+
+    $$(".year-number").forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          selectYear(
+            Number(button.dataset.index)
+          );
 
         }
-      });
+      );
+
+    });
+
+
+    selectYear(currentYearIndex, false);
+
+  }
+
+
+  function selectYear(index, animate = true) {
+
+    currentYearIndex = index;
+
+    currentYear =
+      years[index];
+
+    if (!currentYear)
+      return;
+
+
+    $$(".year-number").forEach(
+      (button, i) => {
+
+        button.classList.toggle(
+          "active",
+          i === index
+        );
+
+      }
+    );
+
+
+    const title =
+      normalizeTitle(
+        currentYear,
+        `YEAR ${String(index + 1).padStart(2,"0")}`
+      );
+
+
+    $("#yearTitle").textContent =
+      title;
+
+
+    $("#yearDescription").textContent =
+      currentYear.description ||
+      "Academic subjects, learning materials and resources organized for architecture students.";
+
+
+    $("#yearCounter").textContent =
+      `${String(index + 1).padStart(2,"0")} / ${String(years.length).padStart(2,"0")}`;
+
+
+    const image =
+      currentYear.image ||
+      currentYear.img ||
+      imageForYear(index);
+
+
+    const imageElement =
+      $("#yearsImage");
+
+
+    if (animate && gs) {
+
+      gs.to(
+        imageElement,
+        {
+          opacity: 0,
+          scale: 1.14,
+          duration: .25,
+          onComplete: () => {
+
+            imageElement.style.backgroundImage =
+              `url("${image}")`;
+
+            gs.to(
+              imageElement,
+              {
+                opacity: 1,
+                scale: 1.06,
+                duration: .8,
+                ease: "power4.out"
+              }
+            );
+
+          }
+        }
+      );
 
     } else {
 
-      visual.style.backgroundImage =
+      imageElement.style.backgroundImage =
         `url("${image}")`;
 
     }
 
-
-    $("#activeYearTitle").textContent =
-      year.title ||
-      year.name ||
-      `YEAR ${index + 1}`;
+  }
 
 
-    $("#activeYearDescription").textContent =
-      year.description ||
-      "Architectural knowledge, organized into one digital environment.";
+  function enterCurrentYear() {
+
+    const terms =
+      getTerms(currentYear);
 
 
-    $(".years-counter").textContent =
-      `${String(index + 1).padStart(2,"0")} / ${String(source.length).padStart(2,"0")}`;
+    currentTermIndex = 0;
+
+    renderTerms();
+
+    showPage("terms");
 
   }
 
 
-  $$(".year-number-item").forEach(item => {
+  /* =======================================================
+     TERMS
+  ======================================================= */
 
-    item.addEventListener("click", () => {
+  function renderTerms() {
 
-      activateYear(
-        Number(item.dataset.yearIndex)
+    const terms =
+      getTerms(currentYear);
+
+
+    $("#termYearNumber").textContent =
+      String(currentYearIndex + 1)
+        .padStart(2, "0");
+
+
+    $("#termYearTitle").textContent =
+      normalizeTitle(
+        currentYear,
+        `YEAR ${currentYearIndex + 1}`
+      );
+
+
+    const container =
+      $("#termsList");
+
+
+    if (!terms.length) {
+
+      container.innerHTML = `
+        <div class="empty-state">
+          NO TERMS AVAILABLE YET
+        </div>
+      `;
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      terms.map((term, index) => {
+
+        return `
+
+          <button
+            class="term-row"
+            data-index="${index}"
+          >
+
+            <span class="term-number">
+              ${String(index + 1).padStart(2,"0")}
+            </span>
+
+            <span class="term-name">
+              ${normalizeTitle(
+                term,
+                `TERM ${String(index + 1).padStart(2,"0")}`
+              )}
+            </span>
+
+            <span class="term-arrow">
+              →
+            </span>
+
+          </button>
+
+        `;
+
+      }).join("");
+
+
+    $$(".term-row").forEach(row => {
+
+      row.addEventListener(
+        "click",
+        () => {
+
+          openTerm(
+            Number(row.dataset.index)
+          );
+
+        }
       );
 
     });
 
-  });
+  }
 
 
-  $("#yearNext").onclick = () => {
+  function openTerm(index) {
 
-    const current =
-      Number(
-        $(".year-number-item.active")
-          ?.dataset.yearIndex || 0
+    const terms =
+      getTerms(currentYear);
+
+
+    currentTermIndex = index;
+
+    currentTerm =
+      terms[index];
+
+
+    if (!currentTerm)
+      return;
+
+
+    renderSubjects();
+
+    showPage("subjects");
+
+  }
+
+
+
+  /* =======================================================
+     SUBJECTS
+  ======================================================= */
+
+  function renderSubjects() {
+
+    const subjects =
+      getSubjects(currentTerm);
+
+
+    const container =
+      $("#subjectsList");
+
+
+    if (!subjects.length) {
+
+      container.innerHTML = `
+
+        <div class="empty-state">
+
+          SUBJECTS WILL APPEAR HERE
+
+          <small>
+            Add your subjects to data.js
+          </small>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      subjects.map((subject, index) => {
+
+        const title =
+          normalizeTitle(
+            subject,
+            `SUBJECT ${String(index + 1).padStart(2,"0")}`
+          );
+
+
+        const image =
+          getSubjectImage(
+            subject,
+            currentYearIndex
+          );
+
+
+        return `
+
+          <button
+            class="subject-row"
+            data-index="${index}"
+          >
+
+            <span class="subject-number">
+              ${String(index + 1).padStart(2,"0")}
+            </span>
+
+            <span
+              class="subject-thumb"
+              style="background-image:url('${image}')"
+            ></span>
+
+            <span class="subject-name">
+              ${title}
+            </span>
+
+            <span class="subject-arrow">
+              →
+            </span>
+
+          </button>
+
+        `;
+
+      }).join("");
+
+
+    $$(".subject-row").forEach(row => {
+
+      row.addEventListener(
+        "click",
+        () => {
+
+          openSubject(
+            Number(row.dataset.index)
+          );
+
+        }
       );
 
-    const next =
-      (current + 1) % source.length;
-
-    activateYear(next);
-
-  };
-
-
-  activateYear(0);
-
-
-  if (gs) {
-
-    gs.from(".year-number-item", {
-      y: 100,
-      opacity: 0,
-      duration: 1,
-      stagger: .08,
-      ease: "power4.out"
-    });
-
-    gs.from(".years-visual", {
-      x: 100,
-      opacity: 0,
-      duration: 1.2,
-      ease: "power4.out"
     });
 
   }
 
-}
 
-/* Entry into subjects (kept working): click the year image,
-   or double-click the active year number. */
-(function bindYearEntry() {
-  const visual = $(".years-visual");
-  if (visual) {
-    visual.setAttribute("role", "button");
-    visual.setAttribute("tabindex", "0");
-    visual.setAttribute("aria-label", "Open selected year");
-    visual.addEventListener("click", () => openYear(currentYear?.index || 0));
-    visual.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openYear(currentYear?.index || 0); }
-    });
-  }
-  const numbers = $("#yearNumbers");
-  if (numbers) {
-    numbers.addEventListener("dblclick", e => {
-      const item = e.target.closest(".year-number-item");
-      if (item) openYear(Number(item.dataset.yearIndex));
-    });
-  }
-})();
+  function openSubject(index) {
+
+    const subjects =
+      getSubjects(currentTerm);
 
 
+    currentSubjectIndex = index;
 
-function openYear(index) {
+    currentSubject =
+      subjects[index];
 
-  const years = getYears();
 
-  currentYear =
-    years[index] ||
-    createFallbackYear(index);
+    if (!currentSubject)
+      return;
 
-  currentYear.index = index;
 
-  $("#years").classList.add("hidden");
+    renderResources();
 
-  $("#academic").classList.remove("hidden");
-
-  renderSubjects(0);
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-  if (gs) {
-
-    gs.fromTo(
-      "#academic",
-      {
-        opacity: 0,
-        scale: .92
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 1.1,
-        ease: "power4.out"
-      }
-    );
+    showPage("resources");
 
   }
 
-}
+
+  /* =======================================================
+     RESOURCES
+  ======================================================= */
+
+  function renderResources() {
+
+    const subject =
+      currentSubject;
 
 
-function createFallbackYear(index) {
-
-  return {
-
-    title:
-      `سنة ${index + 1}`,
-
-    number:
-      String(index + 1).padStart(2,"0"),
-
-    terms: []
-
-  };
-
-}
+    const title =
+      normalizeTitle(
+        subject,
+        `SUBJECT ${currentSubjectIndex + 1}`
+      );
 
 
-/* ============================================================
-   TERMS
-============================================================ */
-
-function normalizeTerms(year) {
-
-  let terms =
-    year.terms ||
-    year.semesters ||
-    year.termsData ||
-    [];
-
-  if (!Array.isArray(terms)) {
-
-    if (typeof terms === "object") {
-      terms = Object.values(terms);
-    } else {
-      terms = [];
-    }
-
-  }
-
-  return terms;
-
-}
+    $("#resourceYear").textContent =
+      normalizeTitle(
+        currentYear,
+        `YEAR ${currentYearIndex + 1}`
+      );
 
 
-/* ============================================================
-   SUBJECTS
-============================================================ */
-
-function normalizeSubjects(term) {
-
-  let subjects =
-    term.subjects ||
-    term.courses ||
-    term.materials ||
-    [];
-
-  if (!Array.isArray(subjects)) {
-
-    if (typeof subjects === "object") {
-      subjects = Object.values(subjects);
-    } else {
-      subjects = [];
-    }
-
-  }
-
-  return subjects;
-
-}
+    $("#resourceSubject").textContent =
+      title;
 
 
-/* ============================================================
-   RESOURCES
-============================================================ */
+    $("#resourceDescription").textContent =
+      subject.description ||
+      "Lectures, books, drawings, images, summaries, exams, references and exercises.";
 
-function normalizeResources(subject) {
-
-  let resources =
-    subject.sections ||
-    subject.resources ||
-    subject.categories ||
-    [];
-
-  if (!Array.isArray(resources)) {
-
-    if (typeof resources === "object") {
-      resources = Object.entries(resources)
-        .map(([key,value]) => {
-
-          if (Array.isArray(value)) {
-
-            return {
-              title: key,
-              items: value
-            };
-
-          }
-
-          if (typeof value === "object") {
-
-            return {
-              ...value,
-              title:
-                value.title ||
-                value.name ||
-                key
-            };
-
-          }
-
-          return {
-            title: key,
-            file: value
-          };
-
-        });
-
-    } else {
-      resources = [];
-    }
-
-  }
-
-  return resources;
-
-}
-
-
-/* ============================================================
-   SUBJECTS SCREEN (Ahmed's renderSubjects / openSubject)
-============================================================ */
-
-function renderSubjects(termIndex = 0) {
-
-  const terms = normalizeTerms(currentYear);
-
-  if (!terms.length) return;
-
-  currentTermIndex = Math.max(0, Math.min(termIndex, terms.length - 1));
-  currentTerm = terms[currentTermIndex];
-  const academicLabel = $("#academicLabel");
-  if (academicLabel) academicLabel.textContent =
-    `${String((currentYear.index || 0) + 1).padStart(2, "0")} / ${currentYear.name || currentYear.title || ""}`;
-
-  const subjects = normalizeSubjects(currentTerm);
-
-  const title =
-    currentTerm.title ||
-    currentTerm.name ||
-    `TERM ${String(currentTermIndex + 1).padStart(2, "0")}`;
-
-  const subjectList = subjects.map((subject, index) => {
-
-    const name =
-      subject.title ||
-      subject.name ||
-      `SUBJECT ${index + 1}`;
 
     const image =
-      subject.image ||
-      subject.img ||
-      `images/year${(currentYear.index || 0) + 1}.jpg`;
+      getSubjectImage(
+        subject,
+        currentYearIndex
+      );
 
-    return `
-      <button
-        class="subject-row"
-        data-subject-index="${index}"
-      >
 
-        <span class="subject-number">
-          ${String(index + 1).padStart(2, "0")}
-        </span>
+    $("#resourceImage").style.backgroundImage =
+      `url("${image}")`;
 
-        <span
-          class="subject-thumb"
-          style="background-image:url('${image}')"
-        ></span>
 
-        <span class="subject-name">
-          ${name}
-        </span>
+    const resources =
+      getResources(subject);
 
-        <span class="subject-arrow">
-          →
-        </span>
 
-      </button>
-    `;
+    const container =
+      $("#resourceList");
 
-  }).join("");
 
+    /* -------------------------------------------------------
+       If data.js has resources
+    ------------------------------------------------------- */
 
-  $("#academicContent").innerHTML = `
+    if (resources.length) {
 
-    <div class="subjects-screen">
-
-      <div class="subjects-intro">
-
-        <div class="subjects-kicker">
-          SELECT A SUBJECT
-        </div>
-
-        <h2>
-          EXPLORE
-          <br>
-          <span>SUBJECTS.</span>
-        </h2>
-
-        <p>
-          Your complete guide to
-          architectural subjects
-          and resources.
-        </p>
-
-        <div class="term-switch" role="tablist" aria-label="Terms">
-          ${terms.map((term, i) => `
-            <button class="term-switch-btn${i === currentTermIndex ? " active" : ""}"
-              data-term-index="${i}" role="tab" aria-selected="${i === currentTermIndex}">
-              TERM ${String(i + 1).padStart(2, "0")}
-            </button>`).join("")}
-        </div>
-
-        <div class="subjects-counter">
-          ${String(currentTermIndex + 1).padStart(2, "0")} / ${String(subjects.length).padStart(2, "0")}
-        </div>
-
-      </div>
-
-
-      <div class="subjects-list">
-
-        ${subjectList}
-
-      </div>
-
-    </div>
-  `;
-
-
-  $$(".subject-row").forEach(row => {
-
-    row.addEventListener("click", () => {
-
-      const index =
-        Number(row.dataset.subjectIndex);
-
-      openSubject(index);
-
-    });
-
-  });
-
-  $$(".term-switch-btn").forEach(btn => {
-    btn.addEventListener("click", () => renderSubjects(Number(btn.dataset.termIndex)));
-  });
-
-
-  if (gs) {
-
-    gs.from(".subjects-intro", {
-      x: -70,
-      opacity: 0,
-      duration: .9,
-      ease: "power4.out"
-    });
-
-    gs.from(".subject-row", {
-      x: 90,
-      opacity: 0,
-      duration: .7,
-      stagger: .09,
-      ease: "power4.out"
-    });
-
-  }
-
-}
-
-
-function openSubject(subjectIndex) {
-
-  const subjects =
-    normalizeSubjects(currentTerm);
-
-  currentSubject =
-    subjects[subjectIndex];
-
-  if (!currentSubject) return;
-
-  currentSubject.index = subjectIndex;
-
-  const resources =
-    normalizeResources(currentSubject);
-
-
-  const subjectTitle =
-    currentSubject.title ||
-    currentSubject.name ||
-    `SUBJECT ${subjectIndex + 1}`;
-
-
-  $("#academicContent").innerHTML = `
-
-    <div class="resource-screen">
-
-      <div class="resource-header">
-
-        <button
-          class="resource-back"
-          id="resourceBack"
-        >
-          ← BACK TO SUBJECTS
-        </button>
-
-        <div class="mini-logo">
-          NEGM
-        </div>
-
-      </div>
-
-
-      <div class="resource-main">
-
-        <div class="resource-number">
-
-          ${String(subjectIndex + 1).padStart(2,"0")}
-
-        </div>
-
-
-        <div class="resource-information">
-
-          <div class="resource-kicker">
-            ${currentYear.name || currentYear.title || "ACADEMIC LIBRARY"}
-          </div>
-
-          <h2>
-            ${subjectTitle}
-          </h2>
-
-          <p>
-            ${
-              currentSubject.description ||
-              "Architectural knowledge, lectures, drawings and references."
-            }
-          </p>
-
-          <div class="resource-blue-line"></div>
-
-        </div>
-
-
-        <div class="resource-image"
-          style="
-            background-image:
-            url('${
-              currentSubject.image ||
-              currentSubject.img ||
-              `images/year${(currentYear.index || 0) + 1}.jpg`
-            }');
-          "
-        ></div>
-
-      </div>
-
-
-      <div class="resource-tabs">
-
-        ${
-          resources.length
-          ?
-          resources.map((resource, index) => {
+      container.innerHTML =
+        resources.map(
+          (resource, index) => {
 
             return `
 
               <button
-                class="resource-tab"
-                data-resource-index="${index}"
+                class="resource-row"
+                data-index="${index}"
+              >
+
+                <span class="resource-row-number">
+                  ${String(index + 1).padStart(2,"0")}
+                </span>
+
+                <span class="resource-row-name">
+                  ${normalizeTitle(
+                    resource,
+                    `RESOURCE ${index + 1}`
+                  )}
+                </span>
+
+                <span class="resource-row-count">
+                  →
+                </span>
+
+              </button>
+
+            `;
+
+          }
+        ).join("");
+
+    }
+
+
+    /* -------------------------------------------------------
+       Standard 8 academic sections
+       If the subject does not have sections yet.
+    ------------------------------------------------------- */
+
+    else {
+
+      const standardResources = [
+
+        "LECTURES",
+        "BOOKS & PDF",
+        "IMAGES",
+        "DRAWINGS",
+        "SUMMARIES",
+        "PREVIOUS EXAMS",
+        "REFERENCES",
+        "EXERCISES"
+
+      ];
+
+
+      container.innerHTML =
+        standardResources.map(
+          (name, index) => {
+
+            return `
+
+              <button
+                class="resource-row"
+                data-standard="${index}"
+              >
+
+                <span class="resource-row-number">
+                  ${String(index + 1).padStart(2,"0")}
+                </span>
+
+                <span class="resource-row-name">
+                  ${name}
+                </span>
+
+                <span class="resource-row-count">
+                  →
+                </span>
+
+              </button>
+
+            `;
+
+          }
+        ).join("");
+
+    }
+
+
+    $$(".resource-row").forEach(row => {
+
+      row.addEventListener(
+        "click",
+        () => {
+
+          const index =
+            Number(row.dataset.index);
+
+
+          if (
+            Number.isFinite(index) &&
+            resources[index] &&
+            Array.isArray(resources[index].items)
+          ) {
+
+            renderSectionFiles(
+              resources[index]
+            );
+
+          } else if (
+            Number.isFinite(index) &&
+            resources[index]
+          ) {
+
+            openResource(
+              resources[index]
+            );
+
+          } else {
+
+            showResourceMessage(
+              row.querySelector(
+                ".resource-row-name"
+              ).textContent
+            );
+
+          }
+
+        }
+      );
+
+    });
+
+  }
+
+
+  function renderSectionFiles(section) {
+
+    const container =
+      $("#resourceList");
+
+    const items =
+      section.items || [];
+
+    container.innerHTML =
+      `
+        <button class="resource-row" id="sectionBack">
+          <span class="resource-row-number">←</span>
+          <span class="resource-row-name">BACK TO SECTIONS</span>
+          <span class="resource-row-count"></span>
+        </button>
+      ` +
+      (items.length
+        ? items.map((item, index) => `
+            <button class="resource-row" data-file-index="${index}">
+              <span class="resource-row-number">${String(index + 1).padStart(2,"0")}</span>
+              <span class="resource-row-name">${item.name || item.title || `FILE ${index + 1}`}</span>
+              <span class="resource-row-count">→</span>
+            </button>
+          `).join("")
+        : `
+            <div class="resource-row">
+              <span class="resource-row-number">—</span>
+              <span class="resource-row-name">NO FILES YET</span>
+              <span class="resource-row-count"></span>
+            </div>
+          `);
+
+    $("#sectionBack").addEventListener(
+      "click",
+      renderResources
+    );
+
+    $$("[data-file-index]", container).forEach(row => {
+
+      row.addEventListener("click", () => {
+
+        const item =
+          items[Number(row.dataset.fileIndex)];
+
+        openResource({
+          ...item,
+          title: item.name || item.title || section.title
+        });
+
+      });
+
+    });
+
+  }
+
+
+  /* =======================================================
+     RESOURCE VIEWER
+  ======================================================= */
+
+  function openResource(resource) {
+
+    const title =
+      normalizeTitle(
+        resource,
+        "RESOURCE"
+      );
+
+
+    const url =
+      resource.url ||
+      resource.link ||
+      resource.file ||
+      resource.src;
+
+
+    $("#viewerTitle").textContent =
+      title;
+
+
+    const frame =
+      $("#viewerFrame");
+
+
+    if (!url) {
+
+      frame.innerHTML = `
+
+        <div
+          style="
+            height:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-direction:column;
+            gap:15px;
+            color:#666;
+            font-family:var(--mono);
+            font-size:9px;
+          "
+        >
+
+          <div style="color:#1557ff">
+            RESOURCE
+          </div>
+
+          FILE NOT CONNECTED YET
+
+        </div>
+
+      `;
+
+    }
+
+    else {
+
+      const lower =
+        url.toLowerCase();
+
+
+      if (
+        lower.endsWith(".jpg") ||
+        lower.endsWith(".jpeg") ||
+        lower.endsWith(".png") ||
+        lower.endsWith(".webp") ||
+        lower.endsWith(".gif")
+      ) {
+
+        frame.innerHTML =
+          `<img src="${url}" alt="${title}">`;
+
+      }
+
+      else {
+
+        frame.innerHTML =
+          `<iframe
+             src="${url}"
+             title="${title}"
+           ></iframe>`;
+
+      }
+
+    }
+
+
+    $("#viewer").classList.remove(
+      "hidden"
+    );
+
+
+    if (gs) {
+
+      gs.fromTo(
+        "#viewer",
+        {
+          opacity: 0,
+          scale: .96
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: .5,
+          ease: "power3.out"
+        }
+      );
+
+    }
+
+  }
+
+
+  function showResourceMessage(name) {
+
+    $("#viewerTitle").textContent =
+      name;
+
+
+    $("#viewerFrame").innerHTML = `
+
+      <div
+        style="
+          height:100%;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          flex-direction:column;
+          gap:15px;
+          font-family:var(--mono);
+          color:#666;
+          font-size:9px;
+        "
+      >
+
+        <div style="
+          color:#1557ff;
+          font-size:22px;
+        ">
+          NEGM
+        </div>
+
+        FILES WILL APPEAR HERE
+
+      </div>
+
+    `;
+
+
+    $("#viewer").classList.remove(
+      "hidden"
+    );
+
+  }
+
+
+  function closeViewer() {
+
+    $("#viewer").classList.add(
+      "hidden"
+    );
+
+    $("#viewerFrame").innerHTML = "";
+
+  }
+
+
+
+  /* =======================================================
+     SEARCH
+  ======================================================= */
+
+  function searchEverything(query) {
+
+    const q =
+      query.trim().toLowerCase();
+
+
+    if (!q)
+      return [];
+
+
+    const results = [];
+
+
+    years.forEach(
+      (year, yi) => {
+
+        const yearName =
+          normalizeTitle(
+            year,
+            `YEAR ${yi + 1}`
+          );
+
+
+        if (
+          yearName
+            .toLowerCase()
+            .includes(q)
+        ) {
+
+          results.push({
+            type: "YEAR",
+            title: yearName,
+            action: () => {
+
+              selectYear(yi);
+
+              showPage("years");
+
+            }
+          });
+
+        }
+
+
+        getTerms(year).forEach(
+          (term, ti) => {
+
+            const termName =
+              normalizeTitle(
+                term,
+                `TERM ${ti + 1}`
+              );
+
+
+            getSubjects(term).forEach(
+              (subject, si) => {
+
+                const subjectName =
+                  normalizeTitle(
+                    subject,
+                    `SUBJECT ${si + 1}`
+                  );
+
+
+                if (
+                  subjectName
+                    .toLowerCase()
+                    .includes(q) ||
+                  (subject.name || "")
+                    .toLowerCase()
+                    .includes(q)
+                ) {
+
+                  results.push({
+
+                    type: "SUBJECT",
+
+                    title: subjectName,
+
+                    subtitle:
+                      `${yearName} / ${termName}`,
+
+                    action: () => {
+
+                      currentYearIndex = yi;
+
+                      currentYear = year;
+
+                      currentTermIndex = ti;
+
+                      currentTerm = term;
+
+                      currentSubjectIndex = si;
+
+                      currentSubject = subject;
+
+                      renderResources();
+
+                      showPage("resources");
+
+                    }
+
+                  });
+
+                }
+
+              }
+            );
+
+          }
+        );
+
+      }
+    );
+
+
+    return results;
+
+  }
+
+
+  function renderSearch(query) {
+
+    const results =
+      searchEverything(query);
+
+
+    const container =
+      $("#searchResults");
+
+
+    if (!results.length) {
+
+      container.innerHTML = `
+
+        <div
+          style="
+            padding:30px 0;
+            color:#555;
+            font-family:var(--mono);
+            font-size:9px;
+          "
+        >
+          NO RESULTS
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      results
+        .slice(0, 20)
+        .map(
+          (_, index) => {
+
+            const result =
+              results[index];
+
+            return `
+
+              <button
+                class="search-result"
+                data-index="${index}"
               >
 
                 <span>
+
+                  <small
+                    style="
+                      color:#1557ff;
+                      font-family:var(--mono);
+                      font-size:7px;
+                    "
+                  >
+                    ${result.type}
+                  </small>
+
+                  <br>
+
+                  ${result.title}
+
                   ${
-                    resource.title ||
-                    resource.name ||
-                    `RESOURCE ${index + 1}`
+                    result.subtitle
+                      ? `
+                        <small
+                          style="
+                            display:block;
+                            color:#555;
+                            margin-top:5px;
+                          "
+                        >
+                          ${result.subtitle}
+                        </small>
+                      `
+                      : ""
                   }
+
                 </span>
 
                 <span>→</span>
@@ -1179,365 +1350,578 @@ function openSubject(subjectIndex) {
 
             `;
 
-          }).join("")
-          :
-          `
-            <button class="resource-tab">
-              <span>LECTURES</span>
-              <span>→</span>
-            </button>
-
-            <button class="resource-tab">
-              <span>BOOKS</span>
-              <span>→</span>
-            </button>
-
-            <button class="resource-tab">
-              <span>DRAWINGS</span>
-              <span>→</span>
-            </button>
-
-            <button class="resource-tab">
-              <span>EXAMS</span>
-              <span>→</span>
-            </button>
-
-            <button class="resource-tab">
-              <span>REFERENCES</span>
-              <span>→</span>
-            </button>
-          `
-        }
-
-      </div>
-
-    </div>
-  `;
+          }
+        ).join("");
 
 
-  $("#resourceBack").addEventListener(
-    "click",
-    () => {
+    $$(".search-result").forEach(
+      row => {
 
-      renderSubjects(currentTermIndex);
+        row.addEventListener(
+          "click",
+          () => {
 
-    }
-  );
+            const result =
+              results[
+                Number(row.dataset.index)
+              ];
 
+            closeSearch();
 
-  $$(".resource-tab").forEach(tab => {
+            result.action();
 
-    tab.addEventListener("click", () => {
-
-      const index =
-        Number(tab.dataset.resourceIndex);
-
-      if (
-        Number.isFinite(index) &&
-        resources[index]
-      ) {
-
-        openResource(resources[index]);
+          }
+        );
 
       }
-
-    });
-
-  });
-
-
-  if (gs) {
-
-    gs.from(".resource-main", {
-      scale: .88,
-      opacity: 0,
-      duration: 1.1,
-      ease: "power4.out"
-    });
-
-    gs.from(".resource-tab", {
-      y: 40,
-      opacity: 0,
-      duration: .6,
-      stagger: .08,
-      ease: "power3.out"
-    });
-
-  }
-
-}
-
-
-/* ============================================================
-   RESOURCE VIEWER
-============================================================ */
-
-function openResource(resource) {
-
-  if (Array.isArray(resource.items)) {
-
-    const items = resource.items;
-
-    $("#academicContent").innerHTML = `
-      <button class="resource-back" id="filesBack">← BACK TO SUBJECT</button>
-      <div class="term-block">
-        <div class="term-title">
-          <h3>${resource.title || resource.name || "RESOURCE"}</h3>
-          <span>${items.length} FILES</span>
-        </div>
-        <div class="resource-panel">
-          ${items.length ? items.map((item, i) => `
-            <article class="resource" data-file-index="${i}">
-              <small>${String(i + 1).padStart(2, "0")}</small>
-              <strong>${item.title || item.name || `FILE ${i + 1}`}</strong>
-            </article>`).join("") : `
-            <div class="resource"><small>01</small><strong>لا توجد ملفات بعد</strong></div>`}
-        </div>
-      </div>`;
-
-    const filesBack = $("#filesBack");
-    if (filesBack) filesBack.addEventListener("click", () => openSubject(currentSubject?.index || 0));
-    $$(".resource[data-file-index]").forEach(el => {
-      el.addEventListener("click", () => openResource(items[Number(el.dataset.fileIndex)]));
-    });
-
-    $("#academic").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-
-  const viewer =
-    $("#viewer");
-
-  const pdf =
-    $("#pdfViewer");
-
-  const image =
-    $("#imageViewer");
-
-  const empty =
-    $("#emptyViewer");
-
-
-  const label =
-    resource.title ||
-    resource.name ||
-    "RESOURCE";
-
-
-  $("#viewerLabel").textContent =
-    label.toUpperCase();
-
-
-  pdf.style.display = "none";
-  image.style.display = "none";
-  empty.style.display = "none";
-
-
-  const url =
-    resource.url ||
-    resource.link ||
-    resource.file ||
-    resource.src;
-
-
-  if (!url) {
-
-    empty.style.display = "block";
-
-  }
-
-  else if (
-    /\.(pdf)(\?.*)?$/i.test(url)
-  ) {
-
-    pdf.src = url;
-
-    pdf.style.display = "block";
-
-  }
-
-  else if (
-    /\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(url)
-  ) {
-
-    image.src = url;
-
-    image.style.display = "block";
-
-  }
-
-  else {
-
-    empty.innerHTML =
-      "OPENING RESOURCE...";
-
-    empty.style.display =
-      "block";
-
-    window.open(
-      url,
-      "_blank",
-      "noopener,noreferrer"
     );
 
   }
 
 
-  viewer.classList.add("open");
+  function openSearch() {
 
-}
+    $("#searchOverlay")
+      .classList
+      .remove("hidden");
 
-
-/* ============================================================
-   VIEWER CLOSE
-============================================================ */
-
-$("#viewerClose").addEventListener(
-  "click",
-  () => {
-
-    $("#viewer").classList.remove("open");
-
-    $("#pdfViewer").src = "";
-    $("#imageViewer").src = "";
+    setTimeout(
+      () => $("#searchInput").focus(),
+      100
+    );
 
   }
-);
 
 
-/* ============================================================
-   BACK TO YEARS
-============================================================ */
+  function closeSearch() {
 
-$("#backToYears").addEventListener(
-  "click",
-  () => {
+    $("#searchOverlay")
+      .classList
+      .add("hidden");
 
-    $("#academic").classList.add("hidden");
+    $("#searchInput").value = "";
 
-    $("#years").classList.remove("hidden");
-
-    gs && gs.to(window, {
-      scrollTo: {
-        y: $("#years"),
-        offsetY: 0
-      },
-      duration: .8,
-      ease: "power3.inOut"
-    });
+    $("#searchResults").innerHTML = "";
 
   }
-);
 
 
-/* ============================================================
-   MENU
-============================================================ */
+  /* =======================================================
+     MENU
+  ======================================================= */
 
-$("#menuButton").addEventListener(
-  "click",
-  () => {
+  function openMenu() {
 
-    $("#menuPanel").classList.add("open");
-
-  }
-);
-
-
-$("#menuClose").addEventListener(
-  "click",
-  () => {
-
-    $("#menuPanel").classList.remove("open");
+    $("#menuOverlay")
+      .classList
+      .remove("hidden");
 
   }
-);
 
 
-$$("[data-scroll]").forEach(button => {
+  function closeMenu() {
 
-  button.addEventListener("click", () => {
+    $("#menuOverlay")
+      .classList
+      .add("hidden");
 
-    const id =
-      button.dataset.scroll;
+  }
 
-    $("#menuPanel").classList.remove("open");
 
-    const target =
-      document.getElementById(id);
 
-    if (!target) return;
+  /* =======================================================
+     CINEMATIC OPENING
+  ======================================================= */
 
-    if (id === "years" || id === "hero") {
-      $("#academic").classList.add("hidden");
-      $("#years").classList.remove("hidden");
+  let openingTimeline = null;
+  let openingFinished = false;
+
+  function finishOpening() {
+
+    if (openingFinished)
+      return;
+
+    openingFinished = true;
+
+    if (openingTimeline)
+      openingTimeline.kill();
+
+    const opening = $("#opening");
+
+    if (opening)
+      opening.remove();
+
+    animateHome();
+
+  }
+
+  function openingAnimation() {
+
+    if (!gs) {
+
+      finishOpening();
+
+      return;
+
     }
 
-    gs && gs.to(window, {
-      scrollTo: {
-        y: target,
-        offsetY: 0
+
+    const tl =
+      gs.timeline();
+
+    openingTimeline = tl;
+
+
+    /* POINT */
+
+    tl.fromTo(
+      ".opening-point",
+      {
+        scale: 0,
+        opacity: 0
       },
-      duration: 1.2,
-      ease: "power4.inOut"
+      {
+        scale: 1,
+        opacity: 1,
+        duration: .35,
+        ease: "power3.out"
+      }
+    );
+
+
+    /* GEOMETRY */
+
+    tl.fromTo(
+      ".opening-geometry",
+      {
+        scale: .35,
+        opacity: 0,
+        rotation: -15
+      },
+      {
+        scale: 1,
+        opacity: .65,
+        rotation: -8,
+        duration: 1.1,
+        ease: "power4.out"
+      },
+      "-=.1"
+    );
+
+
+    tl.to(
+      ".opening-grid",
+      {
+        opacity: .2,
+        duration: .5
+      },
+      "-=.8"
+    );
+
+
+    /* BEAM ONE */
+
+    tl.fromTo(
+      ".beam-1",
+      {
+        opacity: 0,
+        x: -300,
+        scaleY: .4
+      },
+      {
+        opacity: 1,
+        x: 0,
+        scaleY: 1,
+        duration: .7,
+        ease: "power3.inOut"
+      }
+    );
+
+
+    /* BEAM TWO */
+
+    tl.fromTo(
+      ".beam-2",
+      {
+        opacity: 0,
+        x: 300,
+        scaleY: .4
+      },
+      {
+        opacity: .8,
+        x: 0,
+        scaleY: 1,
+        duration: .7,
+        ease: "power3.inOut"
+      },
+      "-=.55"
+    );
+
+
+    /* N GLOW */
+
+    tl.to(
+      ".opening-n-glow",
+      {
+        opacity: 1,
+        duration: .4
+      },
+      "-=.2"
+    );
+
+
+    /* N */
+
+    tl.fromTo(
+      ".opening-n",
+      {
+        opacity: 0,
+        scale: .5,
+        rotationY: -35
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        rotationY: 0,
+        duration: 1,
+        ease: "power4.out"
+      },
+      "-=.3"
+    );
+
+
+    /* N LINES */
+
+    tl.fromTo(
+      ".n-line",
+      {
+        scaleY: 0
+      },
+      {
+        scaleY: 1,
+        duration: .7,
+        stagger: .1,
+        ease: "power4.out"
+      },
+      "-=.7"
+    );
+
+
+    /* BLUE SWEEP */
+
+    tl.to(
+      ".beam-1",
+      {
+        rotation: 105,
+        x: 120,
+        duration: .8,
+        ease: "power3.inOut"
+      }
+    );
+
+
+    /* N EXIT */
+
+    tl.to(
+      ".opening-n",
+      {
+        scale: 1.8,
+        opacity: 0,
+        duration: .75,
+        ease: "power4.in"
+      }
+    );
+
+
+    tl.to(
+      ".opening-geometry",
+      {
+        scale: 2.2,
+        opacity: 0,
+        duration: .7
+      },
+      "<"
+    );
+
+
+    /* NEGM */
+
+    tl.fromTo(
+      ".opening-brand",
+      {
+        opacity: 0,
+        scale: .8,
+        y: 25
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 1,
+        ease: "power4.out"
+      }
+    );
+
+
+    /* BLUE E FLASH */
+
+    tl.to(
+      ".blue-e",
+      {
+        textShadow:
+          "0 0 20px #1557ff, 0 0 60px #1557ff, 0 0 120px rgba(21,87,255,.8)",
+        duration: .35,
+        yoyo: true,
+        repeat: 1
+      }
+    );
+
+
+    /* HOLD */
+
+    tl.to(
+      {},
+      {
+        duration: .8
+      }
+    );
+
+
+    /* EXIT */
+
+    tl.to(
+      "#opening",
+      {
+        opacity: 0,
+        scale: 1.05,
+        duration: .9,
+        ease: "power3.inOut",
+        onComplete: finishOpening
+      }
+    );
+
+  }
+
+
+  function animateHome() {
+
+    if (!gs)
+      return;
+
+
+    const tl =
+      gs.timeline();
+
+
+    tl.from(
+      ".home-content > *",
+      {
+        y: 45,
+        opacity: 0,
+        duration: .7,
+        stagger: .08,
+        ease: "power4.out"
+      }
+    );
+
+
+    tl.from(
+      ".home-architecture",
+      {
+        x: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power4.out"
+      },
+      "-=.7"
+    );
+
+
+    tl.from(
+      ".home-plan-lines span",
+      {
+        scaleX: 0,
+        transformOrigin: "left",
+        duration: .7,
+        stagger: .08,
+        ease: "power3.out"
+      },
+      "-=.7"
+    );
+
+  }
+
+
+  /* =======================================================
+     EVENTS
+  ======================================================= */
+
+  $("#exploreButton")
+    .addEventListener(
+      "click",
+      () => {
+
+        renderYears();
+
+        showPage("years");
+
+      }
+    );
+
+
+  $("#yearEnter")
+    .addEventListener(
+      "click",
+      enterCurrentYear
+    );
+
+
+  $("#termsBack")
+    .addEventListener(
+      "click",
+      () => showPage("years")
+    );
+
+
+  $("#subjectsBack")
+    .addEventListener(
+      "click",
+      () => showPage("terms")
+    );
+
+
+  $("#resourcesBack")
+    .addEventListener(
+      "click",
+      () => showPage("subjects")
+    );
+
+
+  $("#viewerClose")
+    .addEventListener(
+      "click",
+      closeViewer
+    );
+
+
+  $("#logoHome")
+    .addEventListener(
+      "click",
+      openHome
+    );
+
+
+  $("#menuButton")
+    .addEventListener(
+      "click",
+      openMenu
+    );
+
+
+  $("#menuClose")
+    .addEventListener(
+      "click",
+      closeMenu
+    );
+
+
+  $$("#menuOverlay nav button")
+    .forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          const page =
+            button.dataset.page;
+
+          if (page) {
+
+            closeMenu();
+
+            if (page === "years") {
+
+              renderYears();
+
+            }
+
+            showPage(page);
+
+          }
+
+        }
+      );
+
     });
 
-  });
+
+  $("#menuSearch")
+    .addEventListener(
+      "click",
+      () => {
+
+        closeMenu();
+
+        openSearch();
+
+      }
+    );
+
+
+  $("#searchInput")
+    .addEventListener(
+      "input",
+      event => {
+
+        renderSearch(
+          event.target.value
+        );
+
+      }
+    );
+
+
+  $("#searchClose")
+    .addEventListener(
+      "click",
+      closeSearch
+    );
+
+
+  $("#openingSkip")
+    .addEventListener(
+      "click",
+      finishOpening
+    );
+
+
+  document.addEventListener(
+    "keydown",
+    event => {
+
+      if (
+        !openingFinished &&
+        (event.key === "Escape" ||
+         event.key === "Enter" ||
+         event.key === " ")
+      ) {
+
+        finishOpening();
+
+      }
+
+    }
+  );
+
+
+  /* =======================================================
+     INITIALIZE
+  ======================================================= */
+
+  renderYears();
+
+  showPage("home");
+
+  openingAnimation();
 
 });
-
-
-/* ============================================================
-   EXPLORE
-============================================================ */
-
-$("#exploreButton").addEventListener(
-  "click",
-  () => {
-
-    gs && gs.to(window, {
-      scrollTo: {
-        y: $("#years"),
-        offsetY: 0
-      },
-      duration: 1.5,
-      ease: "power4.inOut"
-    });
-
-  }
-);
-
-
-/* ============================================================
-   KEYBOARD
-============================================================ */
-
-document.addEventListener(
-  "keydown",
-  e => {
-
-    if (e.key === "Escape") {
-
-      $("#viewer").classList.remove("open");
-
-      $("#menuPanel").classList.remove("open");
-
-    }
-
-  }
-);
-
-
-/* ============================================================
-   INIT
-============================================================ */
-
-document.body.style.overflow = "hidden";
-
-renderYears();
-
-setTimeout(() => {
-
-  playOpening();
-
-}, 350);
