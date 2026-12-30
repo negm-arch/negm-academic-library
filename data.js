@@ -37,3 +37,5 @@ const data = {
 };
 
 const YEARS = data.years;
+
+window.data = data;

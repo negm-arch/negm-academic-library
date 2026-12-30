@@ -1,1183 +1,1447 @@
-/* =====================================================
+/* ============================================================
    NEGM ACADEMIC LIBRARY
-===================================================== */
+   CINEMATIC EXPERIENCE ENGINE
+============================================================ */
+
+
+/* ============================================================
+   GLOBAL
+============================================================ */
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const opening = $("#opening");
+const site = $("#site");
 
 let currentYear = null;
 let currentTerm = null;
 let currentSubject = null;
 
 
-/* =====================================================
-   HELPERS
-===================================================== */
+/* ============================================================
+   SAFE DATA READER
+============================================================ */
 
-const $ = selector =>
-document.querySelector(selector);
+function getLibraryData() {
 
-const show = id => {
+  /*
+    يحاول قراءة أشهر أشكال data.js
+    بدون ما نغير الملف الأصلي.
+  */
 
-document.querySelectorAll(
-".page-section,.search-page,#home"
-).forEach(el=>{
+  if (window.libraryData) return window.libraryData;
+  if (window.data) return window.data;
+  if (window.NEGMDATA) return window.NEGMDATA;
 
-el.classList.add("hidden-section");
-
-});
-
-$(id).classList.remove("hidden-section");
-
-const menu = $("#mobileMenu");
-if(menu) menu.style.display = "none";
-
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
-
-};
-
-
-function getYears(){
-
-/*
- Supports either:
-
- data.years
-
- OR
-
- years
-*/
-
-if(typeof data !== "undefined"){
-
-if(Array.isArray(data))
-return data;
-
-if(Array.isArray(data.years))
-return data.years;
-
+  return {
+    years: []
+  };
 }
 
-if(typeof libraryData !== "undefined"){
+const library = getLibraryData();
 
-if(Array.isArray(libraryData))
-return libraryData;
 
-if(Array.isArray(libraryData.years))
-return libraryData.years;
+/* ============================================================
+   GSAP
+============================================================ */
 
-}
+const gs = window.gsap;
+if (gs && window.ScrollToPlugin) gs.registerPlugin(window.ScrollToPlugin);
 
-return [];
+
+/* ============================================================
+   CURSOR LIGHT
+============================================================ */
+
+const cursor = $(".cursor-glow");
+
+if (window.innerWidth > 700) {
+
+  window.addEventListener("mousemove", (e) => {
+
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+    cursor.style.opacity = "1";
+
+  });
 
 }
 
 
-/* =====================================================
+/* ============================================================
    OPENING
-===================================================== */
+============================================================ */
 
-async function runOpening(){
+function playOpening() {
 
-const intro =
-$("#opening");
+  if (!gs) {
+    finishOpening();
+    return;
+  }
 
-const camera =
-document.querySelector(".opening-camera");
-
-const point =
-document.querySelector(".opening-point");
-
-const lines =
-document.querySelector(".opening-lines");
-
-const beam =
-document.querySelector(".neon-beam");
-
-const n =
-document.querySelector(".opening-n");
-
-const light =
-document.querySelector(".opening-light");
-
-const logo =
-document.querySelector(".opening-logo");
-
-const subtitle =
-document.querySelector(".opening-subtitle");
-
-const dataEls =
-document.querySelectorAll(".opening-data");
-
-const site =
-$("#site");
+  const tl = gs.timeline({
+    defaults: {
+      ease: "power3.inOut"
+    }
+  });
 
 
-const animate = (
-element,
-keyframes,
-duration,
-delay=0
-)=>{
+  /*
+    RESET
+  */
 
-return new Promise(resolve=>{
+  gs.set(".opening-space", {
+    scale: 1.5,
+    rotationX: 0,
+    rotationY: 0
+  });
 
-setTimeout(()=>{
+  gs.set(".origin-point", {
+    opacity: 0,
+    scale: 0
+  });
 
-const animation =
-element.animate(
-keyframes,
-{
-duration,
-fill:"forwards",
-easing:
-"cubic-bezier(.76,0,.24,1)"
+  gs.set(".opening-grid", {
+    opacity: 0
+  });
+
+  gs.set(".construction", {
+    opacity: 0,
+    scaleX: 0
+  });
+
+  gs.set(".construction-circle", {
+    opacity: 0,
+    scale: .2
+  });
+
+  gs.set(".n-stage", {
+    opacity: 0,
+    scale: .2,
+    rotationX: 22,
+    rotationY: -15
+  });
+
+  gs.set(".n-main path", {
+    strokeDasharray: 2200,
+    strokeDashoffset: 2200
+  });
+
+  gs.set(".n-depth path", {
+    opacity: 0
+  });
+
+  gs.set(".energy-beam", {
+    opacity: 0,
+    x: -1100
+  });
+
+  gs.set(".opening-wordmark", {
+    opacity: 0,
+    scale: .75
+  });
+
+  gs.set(".opening-subtitle", {
+    opacity: 0,
+    y: 20
+  });
+
+  gs.set(".opening-counter", {
+    opacity: 0
+  });
+
+
+  /* ========================================================
+     01 — VOID
+  ======================================================== */
+
+  tl.to(".opening-space", {
+    scale: 1,
+    duration: 1.2,
+    ease: "power4.out"
+  });
+
+
+  /* ========================================================
+     02 — POINT
+  ======================================================== */
+
+  tl.to(".origin-point", {
+    opacity: 1,
+    scale: 1,
+    duration: .35,
+
+    boxShadow:
+      "0 0 8px white, 0 0 25px #1557ff, 0 0 70px #1557ff"
+  });
+
+
+  tl.to(".origin-point", {
+    scale: 12,
+    opacity: .35,
+    duration: .7,
+    ease: "power2.out"
+  });
+
+
+  /* ========================================================
+     03 — ARCHITECTURE EMERGES
+  ======================================================== */
+
+  tl.to(".opening-grid", {
+    opacity: .7,
+    duration: .7
+  }, "-=.3");
+
+  tl.to(".construction", {
+    opacity: 1,
+    scaleX: 1,
+    duration: .8,
+    stagger: .12
+  }, "-=.4");
+
+  tl.to(".construction-circle", {
+    opacity: 1,
+    scale: 1,
+    duration: 1
+  }, "-=.6");
+
+
+  /* ========================================================
+     04 — N ENTERS FROM DEPTH
+  ======================================================== */
+
+  tl.to(".n-stage", {
+    opacity: 1,
+    scale: .72,
+    rotationX: 8,
+    rotationY: -5,
+    duration: 1.2,
+    ease: "power4.out"
+  });
+
+
+  /* ========================================================
+     N DRAW
+  ======================================================== */
+
+  tl.to(".n-depth path", {
+    opacity: 1,
+    duration: .4,
+    stagger: .08
+  });
+
+  tl.to(".n-main path", {
+    strokeDashoffset: 0,
+    duration: 1.5,
+    stagger: .18,
+    ease: "power2.inOut"
+  }, "-=.3");
+
+
+  /* ========================================================
+     05 — LIGHT BEAM
+  ======================================================== */
+
+  tl.set(".energy-beam", {
+    opacity: 1,
+    x: -1100
+  });
+
+  tl.to(".energy-beam", {
+    x: 1100,
+    duration: 1.25,
+    ease: "power2.inOut"
+  });
+
+
+  /*
+    ثانية أقصر من الشعاع
+    عشان الإحساس يبقى حي مش static
+  */
+
+  tl.to(".energy-beam", {
+    x: -900,
+    duration: .8,
+    ease: "power3.inOut"
+  });
+
+  tl.to(".energy-beam", {
+    x: 900,
+    duration: .9,
+    ease: "power2.inOut"
+  });
+
+
+  /* ========================================================
+     06 — N FLARES
+  ======================================================== */
+
+  tl.to(".n-main path", {
+    filter:
+      "drop-shadow(0 0 5px white) drop-shadow(0 0 25px #1557ff) drop-shadow(0 0 65px rgba(21,87,255,.95))",
+    duration: .25
+  });
+
+  tl.to(".n-main path", {
+    filter:
+      "drop-shadow(0 0 3px white) drop-shadow(0 0 12px #1557ff) drop-shadow(0 0 30px rgba(21,87,255,.8))",
+    duration: .6
+  });
+
+
+  /* ========================================================
+     07 — CAMERA DIVE
+  ======================================================== */
+
+  tl.to(".opening-space", {
+    scale: 4.5,
+    rotationX: -5,
+    rotationY: 5,
+    duration: 1.4,
+    ease: "power4.in"
+  });
+
+  tl.to(".n-stage", {
+    scale: 1.3,
+    duration: 1.2,
+    ease: "power4.in"
+  }, "<");
+
+
+  /* ========================================================
+     08 — NEGM
+  ======================================================== */
+
+  tl.set(".n-stage", {
+    opacity: 0
+  });
+
+  tl.to(".opening-wordmark", {
+    opacity: 1,
+    scale: 1,
+    duration: .9,
+    ease: "power4.out"
+  });
+
+  tl.to(".opening-wordmark", {
+    filter:
+      "drop-shadow(0 0 18px rgba(21,87,255,.2))",
+    duration: .3
+  });
+
+
+  /* ========================================================
+     09 — SUBTITLE
+  ======================================================== */
+
+  tl.to(".opening-subtitle", {
+    opacity: 1,
+    y: 0,
+    duration: .7
+  });
+
+
+  tl.to(".opening-counter", {
+    opacity: 1,
+    duration: .5
+  });
+
+
+  /* ========================================================
+     10 — FINAL PULL BACK
+  ======================================================== */
+
+  tl.to(".opening-space", {
+    scale: .9,
+    duration: 1,
+    ease: "power3.out"
+  });
+
+
+  /* ========================================================
+     11 — TRANSITION TO SITE
+  ======================================================== */
+
+  tl.to(".opening", {
+    opacity: 0,
+    duration: 1.1,
+    ease: "power2.inOut",
+
+    onComplete: finishOpening
+  });
+
 }
-);
 
-animation.onfinish=resolve;
 
-},delay);
+function finishOpening() {
+
+  opening.style.display = "none";
+
+  site.classList.remove("hidden");
+
+  document.body.style.overflowY = "auto";
+
+  animateHero();
+
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+function animateHero() {
+
+  if (!gs) return;
+
+  const tl = gs.timeline();
+
+  gs.from(".hero-image", {
+    scale: 1.28,
+    duration: 2.2,
+    ease: "power4.out"
+  });
+
+  gs.from(".hero-frame", {
+    scale: 1.25,
+    opacity: 0,
+    duration: 1.5,
+    stagger: .2,
+    ease: "power3.out"
+  });
+
+  gs.from(".hero-circle", {
+    scale: .2,
+    opacity: 0,
+    duration: 1.3,
+    ease: "power4.out"
+  });
+
+  gs.from(".eyebrow", {
+    y: 35,
+    opacity: 0,
+    duration: .8,
+    delay: .3
+  });
+
+  gs.from(".hero h1 span", {
+    yPercent: 110,
+    opacity: 0,
+    duration: 1.1,
+    stagger: .15,
+    ease: "power4.out",
+    delay: .45
+  });
+
+  gs.from(".hero-content p", {
+    y: 25,
+    opacity: 0,
+    duration: .8,
+    delay: .8
+  });
+
+  gs.from(".explore-button", {
+    y: 20,
+    opacity: 0,
+    duration: .7,
+    delay: 1
+  });
+
+}
+
+
+/* ============================================================
+   HERO PARALLAX
+============================================================ */
+
+window.addEventListener("scroll", () => {
+
+  const hero = $("#hero");
+
+  if (!hero) return;
+
+  const rect = hero.getBoundingClientRect();
+
+  const progress =
+    Math.max(
+      -1,
+      Math.min(
+        1,
+        -rect.top / window.innerHeight
+      )
+    );
+
+  const image = $(".hero-image");
+
+  if (image) {
+
+    image.style.transform =
+      `scale(${1.12 + progress * .12})
+       translate3d(0, ${progress * -50}px, 0)`;
+
+  }
+
+  $$(".hero-frame").forEach((frame, i) => {
+
+    frame.style.transform =
+      `rotate(${-4 + progress * (i ? 3 : -2)}deg)
+       translate3d(${progress * (i ? -50 : 40)}px,0,0)`;
+
+  });
 
 });
 
-};
 
+/* ============================================================
+   YEARS DATA
+============================================================ */
 
-/* point */
+function getYears() {
 
-await animate(
+  let years = library.years || [];
 
-point,
+  if (!Array.isArray(years)) {
 
-[
-{
-transform:
-"translate(-50%,-50%) scale(1)",
-opacity:1
-},
-{
-transform:
-"translate(-50%,-50%) scale(18)",
-opacity:0
+    if (typeof years === "object") {
+      years = Object.values(years);
+    } else {
+      years = [];
+    }
+
+  }
+
+  return years;
 }
-],
 
-650
+
+/* ============================================================
+   YEARS RENDER
+============================================================ */
+
+function renderYears() {
+
+  const container = $("#yearsGrid");
+
+  if (!container) return;
+
+  const years = getYears();
+
+  /*
+    لو data.js فاضي، يفضل الموقع شكله صحيح.
+  */
+
+  const fallbackYears = [
+    {
+      title: "سنة أولى",
+      number: "01",
+      image: "images/year1.jpg"
+    },
+    {
+      title: "سنة ثانية",
+      number: "02",
+      image: "images/year2.jpg"
+    },
+    {
+      title: "سنة ثالثة",
+      number: "03",
+      image: "images/year3.jpg"
+    },
+    {
+      title: "سنة رابعة",
+      number: "04",
+      image: "images/year4.jpg"
+    }
+  ];
+
+  const source =
+    years.length
+      ? years
+      : fallbackYears;
+
+
+  container.innerHTML = source.map((year, index) => {
+
+    const number =
+      year.number ||
+      year.id ||
+      String(index + 1).padStart(2, "0");
+
+    const title =
+      year.title ||
+      year.name ||
+      year.label ||
+      `سنة ${index + 1}`;
+
+    const image =
+      year.image ||
+      year.img ||
+      `images/year${index + 1}.jpg`;
+
+    return `
+
+      <article
+        class="year-card"
+        data-year-index="${index}"
+      >
+
+        <div
+          class="year-image"
+          style="background-image:url('${image}')"
+        ></div>
+
+        <div class="year-number">
+          ${String(number).padStart(2,"0")}
+        </div>
+
+        <div class="year-meta">
+
+          <span>
+            ${title}
+          </span>
+
+          <span class="year-arrow">
+            →
+          </span>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join("");
+
+
+  $$(".year-card").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+      const index =
+        Number(card.dataset.yearIndex);
+
+      openYear(index);
+
+    });
+
+  });
+
+}
+
+
+/* ============================================================
+   OPEN YEAR
+============================================================ */
+
+function openYear(index) {
+
+  const years = getYears();
+
+  currentYear =
+    years[index] ||
+    createFallbackYear(index);
+
+  currentYear.index = index;
+
+  gs && gs.to(window, {
+    scrollTo: {
+      y: $("#academic"),
+      offsetY: 0
+    },
+    duration: .8,
+    ease: "power3.inOut"
+  });
+
+
+  $("#years").classList.add("hidden");
+
+  const academic = $("#academic");
+
+  academic.classList.remove("hidden");
+
+  renderAcademic(currentYear);
+
+
+  if (gs) {
+
+    gs.fromTo(
+      academic,
+      {
+        opacity: 0,
+        scale: .94
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 1.1,
+        ease: "power4.out"
+      }
+    );
+
+  }
+
+}
+
+
+function createFallbackYear(index) {
+
+  return {
+
+    title:
+      `سنة ${index + 1}`,
+
+    number:
+      String(index + 1).padStart(2,"0"),
+
+    terms: []
+
+  };
+
+}
+
+
+/* ============================================================
+   TERMS
+============================================================ */
+
+function normalizeTerms(year) {
+
+  let terms =
+    year.terms ||
+    year.semesters ||
+    year.termsData ||
+    [];
+
+  if (!Array.isArray(terms)) {
+
+    if (typeof terms === "object") {
+      terms = Object.values(terms);
+    } else {
+      terms = [];
+    }
+
+  }
+
+  return terms;
+
+}
+
+
+/* ============================================================
+   SUBJECTS
+============================================================ */
+
+function normalizeSubjects(term) {
+
+  let subjects =
+    term.subjects ||
+    term.courses ||
+    term.materials ||
+    [];
+
+  if (!Array.isArray(subjects)) {
+
+    if (typeof subjects === "object") {
+      subjects = Object.values(subjects);
+    } else {
+      subjects = [];
+    }
+
+  }
+
+  return subjects;
+
+}
+
+
+/* ============================================================
+   RESOURCES
+============================================================ */
+
+function normalizeResources(subject) {
+
+  let resources =
+    subject.sections ||
+    subject.resources ||
+    subject.categories ||
+    [];
+
+  if (!Array.isArray(resources)) {
+
+    if (typeof resources === "object") {
+      resources = Object.entries(resources)
+        .map(([key,value]) => {
+
+          if (Array.isArray(value)) {
+
+            return {
+              title: key,
+              items: value
+            };
+
+          }
+
+          if (typeof value === "object") {
+
+            return {
+              ...value,
+              title:
+                value.title ||
+                value.name ||
+                key
+            };
+
+          }
+
+          return {
+            title: key,
+            file: value
+          };
+
+        });
+
+    } else {
+      resources = [];
+    }
+
+  }
+
+  return resources;
+
+}
+
+
+/* ============================================================
+   ACADEMIC PAGE
+============================================================ */
+
+function renderAcademic(year) {
+
+  const number =
+    year.number ||
+    String((year.index || 0) + 1)
+      .padStart(2,"0");
+
+  const title =
+    year.title ||
+    year.name ||
+    `YEAR ${number}`;
+
+  $("#academicLabel").textContent =
+    `${number} / ${title}`;
+
+
+  const terms =
+    normalizeTerms(year);
+
+
+  $("#academicContent").innerHTML =
+    terms.map((term, termIndex) => {
+
+      const termTitle =
+        term.title ||
+        term.name ||
+        term.label ||
+        `TERM ${termIndex + 1}`;
+
+      const subjects =
+        normalizeSubjects(term);
+
+
+      return `
+
+        <div class="term-block">
+
+          <div class="term-title">
+
+            <h3>
+              ${termTitle}
+            </h3>
+
+            <span>
+              ${String(termIndex + 1)
+                .padStart(2,"0")}
+              / TERM
+            </span>
+
+          </div>
+
+
+          <div class="subject-grid">
+
+            ${
+              subjects.length
+              ?
+              subjects.map(
+                (subject, subjectIndex) => {
+
+                  return `
+
+                    <article
+                      class="subject"
+                      data-term="${termIndex}"
+                      data-subject="${subjectIndex}"
+                    >
+
+                      <span class="subject-index">
+                        ${String(subjectIndex + 1)
+                          .padStart(2,"0")}
+                      </span>
+
+                      <h4>
+                        ${
+                          subject.title ||
+                          subject.name ||
+                          `SUBJECT ${subjectIndex + 1}`
+                        }
+                      </h4>
+
+                      <span class="subject-arrow">
+                        →
+                      </span>
+
+                    </article>
+
+                  `;
+
+                }
+              ).join("")
+              :
+              `
+                <div class="subject">
+                  <span class="subject-index">
+                    01
+                  </span>
+
+                  <h4>
+                    SUBJECTS
+                  </h4>
+
+                  <span class="subject-arrow">
+                    →
+                  </span>
+                </div>
+              `
+            }
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+
+  $$(".subject").forEach(subject => {
+
+    subject.addEventListener("click", () => {
+
+      const ti =
+        Number(subject.dataset.term);
+
+      const si =
+        Number(subject.dataset.subject);
+
+      openSubject(ti, si);
+
+    });
+
+  });
+
+
+  if (gs) {
+
+    gs.from(".term-block", {
+      y: 70,
+      opacity: 0,
+      duration: .8,
+      stagger: .18,
+      ease: "power3.out"
+    });
+
+  }
+
+}
+
+
+/* ============================================================
+   SUBJECT
+============================================================ */
+
+function openSubject(termIndex, subjectIndex) {
+
+  const terms =
+    normalizeTerms(currentYear);
+
+  currentTerm =
+    terms[termIndex];
+
+  const subjects =
+    normalizeSubjects(currentTerm);
+
+  currentSubject =
+    subjects[subjectIndex];
+
+  if (!currentSubject) return;
+
+
+  const resources =
+    normalizeResources(currentSubject);
+
+
+  const subjectTitle =
+    currentSubject.title ||
+    currentSubject.name ||
+    `SUBJECT ${subjectIndex + 1}`;
+
+
+  const academicContent =
+    $("#academicContent");
+
+
+  academicContent.innerHTML = `
+
+    <div class="term-block">
+
+      <div class="term-title">
+
+        <h3>
+          ${subjectTitle}
+        </h3>
+
+        <span>
+          RESOURCE SYSTEM
+        </span>
+
+      </div>
+
+
+      <div class="resource-panel">
+
+        ${
+          resources.length
+          ?
+          resources.map(
+            (resource, index) => {
+
+              return `
+
+                <article
+                  class="resource"
+                  data-resource-index="${index}"
+                >
+
+                  <small>
+                    ${String(index + 1)
+                      .padStart(2,"0")}
+                  </small>
+
+                  <strong>
+                    ${
+                      resource.title ||
+                      resource.name ||
+                      `RESOURCE ${index + 1}`
+                    }
+                  </strong>
+
+                </article>
+
+              `;
+
+            }
+          ).join("")
+          :
+          `
+            <div class="resource">
+
+              <small>01</small>
+
+              <strong>
+                LECTURES
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>02</small>
+
+              <strong>
+                BOOKS PDF
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>03</small>
+
+              <strong>
+                IMAGES
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>04</small>
+
+              <strong>
+                DRAWINGS
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>05</small>
+
+              <strong>
+                SUMMARIES
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>06</small>
+
+              <strong>
+                PREVIOUS EXAMS
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>07</small>
+
+              <strong>
+                REFERENCES
+              </strong>
+
+            </div>
+
+            <div class="resource">
+
+              <small>08</small>
+
+              <strong>
+                EXERCISES
+              </strong>
+
+            </div>
+          `
+        }
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  $$(".resource").forEach(resource => {
+
+    resource.addEventListener("click", () => {
+
+      const index =
+        Number(resource.dataset.resourceIndex);
+
+      if (
+        Number.isFinite(index) &&
+        resources[index]
+      ) {
+
+        openResource(resources[index]);
+
+      }
+
+    });
+
+  });
+
+
+  if (gs) {
+
+    gs.from(".resource", {
+      scale: .85,
+      opacity: 0,
+      y: 30,
+      duration: .7,
+      stagger: .07,
+      ease: "power3.out"
+    });
+
+  }
+
+}
+
+
+/* ============================================================
+   RESOURCE VIEWER
+============================================================ */
+
+function openResource(resource) {
+
+  if (Array.isArray(resource.items)) {
+
+    const items = resource.items;
+
+    $("#academicContent").innerHTML = `
+      <div class="term-block">
+        <div class="term-title">
+          <h3>${resource.title || resource.name || "RESOURCE"}</h3>
+          <span>${items.length} FILES</span>
+        </div>
+        <div class="resource-panel">
+          ${items.length ? items.map((item, i) => `
+            <article class="resource" data-file-index="${i}">
+              <small>${String(i + 1).padStart(2, "0")}</small>
+              <strong>${item.title || item.name || `FILE ${i + 1}`}</strong>
+            </article>`).join("") : `
+            <div class="resource"><small>01</small><strong>لا توجد ملفات بعد</strong></div>`}
+        </div>
+      </div>`;
+
+    $$(".resource[data-file-index]").forEach(el => {
+      el.addEventListener("click", () => openResource(items[Number(el.dataset.fileIndex)]));
+    });
+
+    $("#academic").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const viewer =
+    $("#viewer");
+
+  const pdf =
+    $("#pdfViewer");
+
+  const image =
+    $("#imageViewer");
+
+  const empty =
+    $("#emptyViewer");
+
+
+  const label =
+    resource.title ||
+    resource.name ||
+    "RESOURCE";
+
+
+  $("#viewerLabel").textContent =
+    label.toUpperCase();
+
+
+  pdf.style.display = "none";
+  image.style.display = "none";
+  empty.style.display = "none";
+
+
+  const url =
+    resource.url ||
+    resource.link ||
+    resource.file ||
+    resource.src;
+
+
+  if (!url) {
+
+    empty.style.display = "block";
+
+  }
+
+  else if (
+    /\.(pdf)(\?.*)?$/i.test(url)
+  ) {
+
+    pdf.src = url;
+
+    pdf.style.display = "block";
+
+  }
+
+  else if (
+    /\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(url)
+  ) {
+
+    image.src = url;
+
+    image.style.display = "block";
+
+  }
+
+  else {
+
+    empty.innerHTML =
+      "OPENING RESOURCE...";
+
+    empty.style.display =
+      "block";
+
+    window.open(
+      url,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  }
+
+
+  viewer.classList.add("open");
+
+}
+
+
+/* ============================================================
+   VIEWER CLOSE
+============================================================ */
+
+$("#viewerClose").addEventListener(
+  "click",
+  () => {
+
+    $("#viewer").classList.remove("open");
+
+    $("#pdfViewer").src = "";
+    $("#imageViewer").src = "";
+
+  }
 );
 
 
-/* architectural drawing */
+/* ============================================================
+   BACK TO YEARS
+============================================================ */
 
-await animate(
+$("#backToYears").addEventListener(
+  "click",
+  () => {
 
-lines,
+    $("#academic").classList.add("hidden");
 
-[
-{
-opacity:0,
-transform:"scale(.3) rotate(-8deg)"
-},
-{
-opacity:1,
-transform:"scale(1) rotate(0deg)"
-}
-],
+    $("#years").classList.remove("hidden");
 
-1200
+    gs && gs.to(window, {
+      scrollTo: {
+        y: $("#years"),
+        offsetY: 0
+      },
+      duration: .8,
+      ease: "power3.inOut"
+    });
+
+  }
 );
 
 
-/* blue beam */
+/* ============================================================
+   MENU
+============================================================ */
 
-await animate(
+$("#menuButton").addEventListener(
+  "click",
+  () => {
 
-beam,
+    $("#menuPanel").classList.add("open");
 
-[
-{
-transform:
-"rotate(-27deg) scaleX(0)"
-},
-{
-transform:
-"rotate(-27deg) scaleX(1)"
-}
-],
-
-1000
+  }
 );
 
 
-/* N */
+$("#menuClose").addEventListener(
+  "click",
+  () => {
 
-await animate(
+    $("#menuPanel").classList.remove("open");
 
-n,
-
-[
-{
-opacity:0,
-transform:
-"translate(-50%,-50%) scale(.04)"
-},
-{
-opacity:1,
-transform:
-"translate(-50%,-50%) scale(1)"
-}
-],
-
-1200
+  }
 );
 
 
-/* blue light */
+$$("[data-scroll]").forEach(button => {
 
-await animate(
+  button.addEventListener("click", () => {
 
-light,
+    const id =
+      button.dataset.scroll;
 
-[
-{
-transform:
-"translate(-50%,-50%) scaleY(0)"
-},
-{
-transform:
-"translate(-50%,-50%) scaleY(1)"
-}
-],
+    $("#menuPanel").classList.remove("open");
 
-600
-);
+    const target =
+      document.getElementById(id);
 
+    if (!target) return;
 
-/* camera dive */
+    gs && gs.to(window, {
+      scrollTo: {
+        y: target,
+        offsetY: 0
+      },
+      duration: 1.2,
+      ease: "power4.inOut"
+    });
 
-await animate(
-
-camera,
-
-[
-{
-transform:"scale(1)"
-},
-{
-transform:"scale(1.45)"
-}
-],
-
-900
-);
-
-
-/* N out */
-
-await animate(
-
-n,
-
-[
-{
-opacity:1,
-transform:
-"translate(-50%,-50%) scale(1)"
-},
-{
-opacity:0,
-transform:
-"translate(-50%,-50%) scale(1.25)"
-}
-],
-
-500
-);
-
-
-/* logo */
-
-await animate(
-
-logo,
-
-[
-{
-opacity:0,
-transform:
-"translate(-50%,-50%) scale(.45)"
-},
-{
-opacity:1,
-transform:
-"translate(-50%,-50%) scale(1)"
-}
-],
-
-850
-);
-
-
-/* subtitle */
-
-await animate(
-
-subtitle,
-
-[
-{
-opacity:0,
-transform:
-"translate(-50%,-50%) translateY(20px)"
-},
-{
-opacity:1,
-transform:
-"translate(-50%,-50%) translateY(0)"
-}
-],
-
-550
-);
-
-
-/* technical data */
-
-dataEls.forEach((el,i)=>{
-
-setTimeout(()=>{
-
-el.animate(
-
-[
-{
-opacity:0,
-transform:"translateY(10px)"
-},
-{
-opacity:1,
-transform:"translateY(0)"
-}
-],
-
-{
-duration:450,
-fill:"forwards"
-}
-
-);
-
-},i*100);
+  });
 
 });
 
 
-await new Promise(
-resolve=>setTimeout(resolve,500)
+/* ============================================================
+   EXPLORE
+============================================================ */
+
+$("#exploreButton").addEventListener(
+  "click",
+  () => {
+
+    gs && gs.to(window, {
+      scrollTo: {
+        y: $("#years"),
+        offsetY: 0
+      },
+      duration: 1.5,
+      ease: "power4.inOut"
+    });
+
+  }
 );
 
 
-/* camera pull */
+/* ============================================================
+   KEYBOARD
+============================================================ */
 
-await animate(
+document.addEventListener(
+  "keydown",
+  e => {
 
-camera,
+    if (e.key === "Escape") {
 
-[
-{
-transform:"scale(1.45)"
-},
-{
-transform:"scale(1)"
-}
-],
+      $("#viewer").classList.remove("open");
 
-1100
+      $("#menuPanel").classList.remove("open");
+
+    }
+
+  }
 );
 
 
-/* website */
+/* ============================================================
+   INIT
+============================================================ */
 
-site.classList.remove("hidden");
-
-await animate(
-
-site,
-
-[
-{
-opacity:0,
-transform:"scale(1.04)"
-},
-{
-opacity:1,
-transform:"scale(1)"
-}
-],
-
-900
-);
-
-
-/* intro */
-
-await animate(
-
-intro,
-
-[
-{opacity:1},
-{opacity:0}
-],
-
-800
-);
-
-intro.remove();
-
-}
-
-
-runOpening();
-
-
-/* =====================================================
-   HOME
-===================================================== */
-
-function goHome(){
-
-show("#home");
-
-}
-
-
-/* =====================================================
-   YEARS
-===================================================== */
-
-function openYears(){
+document.body.style.overflow = "hidden";
 
 renderYears();
 
-show("#years");
+setTimeout(() => {
 
-}
+  playOpening();
 
-
-function renderYears(){
-
-const container =
-$("#yearsGrid");
-
-const years =
-getYears();
-
-container.innerHTML="";
-
-
-years.forEach((year,index)=>{
-
-const number =
-String(index+1).padStart(2,"0");
-
-const name =
-year.name ||
-year.title ||
-`YEAR ${number}`;
-
-const image =
-year.image ||
-`images/year${index+1}.jpg`;
-
-const card =
-document.createElement("article");
-
-card.className="year-card";
-
-card.innerHTML=`
-
-<img
-src="${image}"
-alt="${name}"
-loading="lazy"
->
-
-<div class="year-info">
-
-<div class="year-number">
-${number}
-</div>
-
-<div class="year-name">
-${name}
-</div>
-
-<div class="year-arrow">
-→
-</div>
-
-</div>
-`;
-
-card.onclick=()=>{
-
-openYear(year,index);
-
-};
-
-container.appendChild(card);
-
-});
-
-}
-
-
-/* =====================================================
-   YEAR
-===================================================== */
-
-function openYear(year,index){
-
-currentYear=year;
-
-const number =
-String(index+1).padStart(2,"0");
-
-const terms =
-year.terms ||
-year.semesters ||
-[];
-
-
-$("#termContent").innerHTML=`
-
-<div class="section-header">
-
-<div>
-
-<small>
-ACADEMIC YEAR / ${number}
-</small>
-
-<h2>
-${year.name || `YEAR ${number}`}
-</h2>
-
-</div>
-
-<span>
-${terms.length} TERMS
-</span>
-
-</div>
-
-<div class="term-grid">
-
-${terms.map((term,i)=>`
-
-<article
-class="term-card"
-onclick="openTerm(${i})"
->
-
-<div class="card-number">
-TERM ${String(i+1).padStart(2,"0")}
-</div>
-
-<div class="card-title">
-${term.name || term.title || `TERM ${i+1}`}
-</div>
-
-<div class="card-meta">
-${(term.subjects || []).length} SUBJECTS
-</div>
-
-</article>
-
-`).join("")}
-
-</div>
-`;
-
-show("#terms");
-
-}
-
-
-/* =====================================================
-   TERM
-===================================================== */
-
-function openTerm(index){
-
-const terms =
-currentYear.terms ||
-currentYear.semesters ||
-[];
-
-currentTerm =
-terms[index];
-
-const subjects =
-currentTerm.subjects ||
-[];
-
-$("#subjectContent").innerHTML=`
-
-<div class="section-header">
-
-<div>
-
-<small>
-${currentYear.name || "YEAR"} /
-TERM ${String(index+1).padStart(2,"0")}
-</small>
-
-<h2>
-${currentTerm.name || currentTerm.title || `TERM ${index+1}`}
-</h2>
-
-</div>
-
-<span>
-${subjects.length} SUBJECTS
-</span>
-
-</div>
-
-<div class="subject-grid">
-
-${subjects.map((subject,i)=>`
-
-<article
-class="subject-card"
-onclick="openSubject(${i})"
->
-
-<div class="card-number">
-${String(i+1).padStart(2,"0")}
-</div>
-
-<div class="card-title">
-${subject.name || subject.title}
-</div>
-
-<div class="card-meta">
-EXPLORE SUBJECT
-</div>
-
-</article>
-
-`).join("")}
-
-</div>
-`;
-
-show("#subjects");
-
-}
-
-
-/* =====================================================
-   SUBJECT
-===================================================== */
-
-function openSubject(index){
-
-const subjects =
-currentTerm.subjects ||
-[];
-
-currentSubject =
-subjects[index];
-
-const sections =
-currentSubject.sections ||
-currentSubject.resources ||
-{};
-
-
-/*
- If data uses an array
-*/
-
-let resourceEntries=[];
-
-if(Array.isArray(sections)){
-
-resourceEntries=sections;
-
-}
-
-/*
- If data uses object
-*/
-
-else{
-
-resourceEntries=
-Object.entries(sections)
-.map(([key,value])=>({
-
-name:key,
-items:Array.isArray(value)
-?value
-:value ? [value] : []
-
-}));
-
-}
-
-
-$("#resourceContent").innerHTML=`
-
-<div class="section-header">
-
-<div>
-
-<small>
-SUBJECT / ACADEMIC RESOURCE
-</small>
-
-<h2>
-${currentSubject.name ||
-currentSubject.title}
-</h2>
-
-</div>
-
-<span>
-${resourceEntries.length} SECTIONS
-</span>
-
-</div>
-
-<div class="resource-list">
-
-${resourceEntries.map((section,i)=>`
-
-<div
-class="resource-row"
-onclick="openResource(${i})"
->
-
-<div class="resource-index">
-${String(i+1).padStart(2,"0")}
-</div>
-
-<div class="resource-name">
-${formatResourceName(section.name)}
-</div>
-
-<div class="resource-count">
-${(section.items || []).length} FILES
-</div>
-
-</div>
-
-`).join("")}
-
-</div>
-`;
-
-window.currentResourceEntries=
-resourceEntries;
-
-show("#resources");
-
-}
-
-
-/* =====================================================
-   RESOURCE
-===================================================== */
-
-function openResource(index){
-
-const section =
-window.currentResourceEntries[index];
-
-const items =
-section.items || [];
-
-const title =
-formatResourceName(section.name);
-
-$("#resourceContent").innerHTML=`
-
-<button
-class="back-button"
-onclick="openSubject(${(
-currentTerm.subjects || []
-).indexOf(currentSubject)})"
->
-← ${currentSubject.name || "SUBJECT"}
-</button>
-
-<div class="section-header">
-
-<div>
-
-<small>
-RESOURCE SECTION
-</small>
-
-<h2>
-${title}
-</h2>
-
-</div>
-
-<span>
-${items.length} FILES
-</span>
-
-</div>
-
-<div class="resource-list">
-
-${items.map((item,i)=>{
-
-const name =
-typeof item === "string"
-? item
-: item.name ||
-item.title ||
-`FILE ${i+1}`;
-
-const url =
-typeof item === "object"
-? item.url ||
-item.link ||
-item.file ||
-"#"
-: item;
-
-return `
-
-<div
-class="resource-row"
-onclick="openFile('${escapeAttribute(url)}')"
->
-
-<div class="resource-index">
-${String(i+1).padStart(2,"0")}
-</div>
-
-<div class="resource-name">
-${name}
-</div>
-
-<div class="resource-count">
-OPEN →
-</div>
-
-</div>
-
-`;
-
-}).join("")}
-
-</div>
-`;
-
-}
-
-
-/* =====================================================
-   FILE
-===================================================== */
-
-function openFile(url){
-
-if(!url || url==="#"){
-
-alert(
-"هذا الملف لسه ملوش رابط في data.js."
-);
-
-return;
-
-}
-
-window.open(
-url,
-"_blank",
-"noopener,noreferrer"
-);
-
-}
-
-
-/* =====================================================
-   SEARCH
-===================================================== */
-
-function openSearch(){
-
-show("#searchPage");
-
-setTimeout(()=>{
-
-$("#searchInput").focus();
-
-},300);
-
-}
-
-
-function performSearch(){
-
-const query =
-$("#searchInput")
-.value
-.toLowerCase()
-.trim();
-
-const result =
-$("#searchResults");
-
-if(!query){
-
-result.innerHTML="";
-
-return;
-
-}
-
-const years =
-getYears();
-
-const matches=[];
-
-years.forEach((year,yi)=>{
-
-const terms =
-year.terms ||
-year.semesters ||
-[];
-
-terms.forEach((term,ti)=>{
-
-(term.subjects || []).forEach(
-(subject,si)=>{
-
-const name =
-(subject.name ||
-subject.title ||
-"")
-.toLowerCase();
-
-if(name.includes(query)){
-
-matches.push({
-
-year,
-term,
-subject,
-yi,
-ti,
-si
-
-});
-
-}
-
-});
-
-});
-
-});
-
-
-result.innerHTML=
-
-matches.length
-
-?
-
-matches.map(
-(match,mi)=>`
-
-<div
-class="search-item"
-onclick="
-openYear(
-getYears()[${match.yi}],
-${match.yi}
-);
-setTimeout(
-()=>openTerm(${match.ti}),
-100
-);
-"
->
-
-<strong>
-${match.subject.name ||
-match.subject.title}
-</strong>
-
-<small>
-${match.year.name || ""}
- /
-${match.term.name || ""}
-</small>
-
-</div>
-
-`
-).join("")
-
-:
-
-`
-
-<div class="search-item">
-
-<strong>
-NO RESULTS
-</strong>
-
-<small>
-Try another search term.
-</small>
-
-</div>
-
-`;
-
-}
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-function backToTerms(){
-
-show("#terms");
-
-}
-
-
-function backToSubjects(){
-
-show("#subjects");
-
-}
-
-
-/* =====================================================
-   MOBILE MENU
-===================================================== */
-
-function toggleMobileMenu(){
-
-const menu =
-$("#mobileMenu");
-
-const visible =
-getComputedStyle(menu)
-.display !== "none";
-
-menu.style.display =
-visible ? "none" : "flex";
-
-}
-
-
-/* =====================================================
-   FORMAT
-===================================================== */
-
-function formatResourceName(name){
-
-return String(name)
-
-.replace(/[_-]/g," ")
-
-.replace(/\b\w/g,
-letter=>letter.toUpperCase());
-
-}
-
-
-function escapeAttribute(value){
-
-return String(value)
-
-.replace(/\\/g,"\\\\")
-.replace(/'/g,"\\'");
-
-}
-
-
-/* =====================================================
-   TOUCH EXPERIENCE
-===================================================== */
-
-let touchStartX=0;
-let touchStartY=0;
-
-document.addEventListener(
-"touchstart",
-e=>{
-
-touchStartX =
-e.touches[0].clientX;
-
-touchStartY =
-e.touches[0].clientY;
-
-},
-{
-passive:true
-}
-);
-
-
-/* subtle mobile camera movement */
-
-document.addEventListener(
-"touchmove",
-e=>{
-
-if(window.innerWidth>700)
-return;
-
-const x =
-e.touches[0].clientX;
-
-const y =
-e.touches[0].clientY;
-
-const plan =
-document.querySelector(
-".hero-plan"
-);
-
-if(plan){
-
-const dx =
-(x / window.innerWidth -.5)*15;
-
-const dy =
-(y / window.innerHeight -.5)*15;
-
-plan.style.transform=
-`
-translateY(-50%)
-translate(${dx}px,${dy}px)
-rotate(-5deg)
-`;
-
-}
-
-},
-{
-passive:true
-}
-);
+}, 350);

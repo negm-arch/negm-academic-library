@@ -1,493 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"
+  />
 
-<meta charset="UTF-8">
+  <title>NEGM — Academic Library</title>
 
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0, viewport-fit=cover"
->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>NEGM — Academic Library</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link
-href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
-rel="stylesheet"
->
-
-<link rel="stylesheet" href="style.css">
-
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div id="app">
+  <!-- =====================================================
+       GLOBAL CURSOR / LIGHT
+  ====================================================== -->
 
-<!-- =========================================
-     CINEMATIC OPENING
-========================================= -->
+  <div class="cursor-glow"></div>
 
-<section id="opening">
+  <!-- =====================================================
+       CINEMATIC OPENING
+  ====================================================== -->
 
-    <div class="opening-camera">
+  <section id="opening" class="opening">
 
-        <div class="opening-point"></div>
+    <div class="opening-space">
 
-        <div class="opening-lines">
+      <div class="opening-noise"></div>
 
-            <svg viewBox="0 0 1600 1000">
+      <div class="opening-grid"></div>
 
-                <line x1="0" y1="500" x2="1600" y2="500"/>
-                <line x1="800" y1="0" x2="800" y2="1000"/>
+      <!-- distant point -->
 
-                <circle
-                    cx="800"
-                    cy="500"
-                    r="300"
-                />
+      <div class="origin-point"></div>
 
-                <circle
-                    cx="800"
-                    cy="500"
-                    r="150"
-                />
+      <!-- architectural construction lines -->
 
-                <rect
-                    x="450"
-                    y="150"
-                    width="700"
-                    height="700"
-                />
+      <div class="construction c1"></div>
+      <div class="construction c2"></div>
+      <div class="construction c3"></div>
+      <div class="construction c4"></div>
 
-                <path
-                    d="
-                    M450 700
-                    L650 500
-                    L800 500
-                    L950 300
-                    L1150 500
-                    L1350 700
-                    "
-                />
+      <div class="construction-circle"></div>
 
-                <line
-                    class="blue"
-                    x1="0"
-                    y1="850"
-                    x2="1600"
-                    y2="150"
-                />
+      <!-- light beam -->
 
-            </svg>
+      <div class="energy-beam">
+        <div class="beam-core"></div>
+        <div class="beam-bloom"></div>
+        <div class="beam-tail"></div>
+      </div>
 
-        </div>
+      <!-- =================================================
+           ARCHITECTURAL N
+      ================================================== -->
 
-        <div class="neon-beam"></div>
+      <div class="n-stage">
 
-        <div class="opening-n">
-            N
-        </div>
-
-        <div class="opening-light"></div>
-
-        <div class="opening-logo">
-
-            <span>N</span>
-
-            <span class="logo-e">
-
-                <i></i>
-                <i></i>
-                <i></i>
-
-            </span>
-
-            <span>GM</span>
-
-        </div>
-
-        <div class="opening-subtitle">
-            ACADEMIC LIBRARY
-        </div>
-
-        <div class="opening-data data-a">
-            ARCH / 001
-        </div>
-
-        <div class="opening-data data-b">
-            KNOWLEDGE SYSTEM
-        </div>
-
-        <div class="opening-data data-c">
-            NEGM / 2026
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================================
-     MAIN WEBSITE
-========================================= -->
-
-<main id="site" class="hidden">
-
-<!-- =========================================
-     NAVBAR
-========================================= -->
-
-<header class="navbar">
-
-    <button
-        class="brand"
-        onclick="goHome()"
-    >
-        NEGM
-    </button>
-
-    <nav>
-
-        <button onclick="goHome()">
-            HOME
-        </button>
-
-        <button onclick="openYears()">
-            YEARS
-        </button>
-
-        <button onclick="openSearch()">
-            SEARCH
-        </button>
-
-    </nav>
-
-    <button
-        class="menu-button"
-        onclick="toggleMobileMenu()"
-    >
-        <span></span>
-        <span></span>
-    </button>
-
-</header>
-
-
-<!-- =========================================
-     HERO
-========================================= -->
-
-<section
-    id="home"
-    class="hero"
->
-
-    <div class="hero-background">
-
-        <img
-            src="images/hero.jpg"
-            alt="Architecture"
+        <svg
+          class="architectural-n"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="xMidYMid meet"
         >
 
-        <div class="hero-overlay"></div>
+          <!-- depth / back structure -->
 
-    </div>
+          <g class="n-depth">
 
+            <path d="M180 170 L180 830"/>
+            <path d="M300 170 L300 830"/>
 
-    <div class="hero-plan">
+            <path d="M700 170 L700 830"/>
+            <path d="M820 170 L820 830"/>
 
-        <svg viewBox="0 0 600 600">
+            <path d="M180 170 L820 830"/>
 
-            <rect
-                x="60"
-                y="60"
-                width="480"
-                height="480"
-            />
+          </g>
 
-            <rect
-                x="140"
-                y="140"
-                width="160"
-                height="120"
-            />
+          <!-- actual N -->
 
-            <rect
-                x="300"
-                y="140"
-                width="160"
-                height="120"
-            />
+          <g class="n-main">
 
-            <rect
-                x="140"
-                y="260"
-                width="320"
-                height="180"
-            />
+            <path class="n-left"
+                  d="M180 830 L180 170"/>
 
-            <circle
-                class="blue"
-                cx="300"
-                cy="350"
-                r="55"
-            />
+            <path class="n-diagonal"
+                  d="M180 170 L820 830"/>
 
-            <line
-                class="blue"
-                x1="300"
-                y1="20"
-                x2="300"
-                y2="580"
-            />
+            <path class="n-right"
+                  d="M820 830 L820 170"/>
 
-            <line
-                class="blue"
-                x1="20"
-                y1="350"
-                x2="580"
-                y2="350"
-            />
+          </g>
+
+          <!-- structural intersections -->
+
+          <g class="n-cross">
+
+            <circle cx="180" cy="170" r="8"/>
+            <circle cx="180" cy="830" r="8"/>
+            <circle cx="820" cy="170" r="8"/>
+            <circle cx="820" cy="830" r="8"/>
+
+          </g>
 
         </svg>
 
+        <div class="n-shadow"></div>
+
+      </div>
+
+      <!-- NEGM -->
+
+      <div class="opening-wordmark">
+        <span>N</span>
+        <span class="blue-letter">E</span>
+        <span>GM</span>
+      </div>
+
+      <div class="opening-subtitle">
+        ARCHITECTURAL KNOWLEDGE SYSTEM
+      </div>
+
+      <div class="opening-counter">
+        <span>001</span>
+        <span>/</span>
+        <span>004</span>
+      </div>
+
     </div>
 
+  </section>
 
-    <div class="hero-content">
+
+  <!-- =====================================================
+       MAIN EXPERIENCE
+  ====================================================== -->
+
+  <main id="site" class="site hidden">
+
+    <!-- NAV -->
+
+    <header class="nav">
+
+      <div class="nav-logo">
+        <strong>NEGM</strong>
+        <span>ACADEMIC LIBRARY</span>
+      </div>
+
+      <button class="nav-menu" id="menuButton">
+        <span>MENU</span>
+        <i></i>
+      </button>
+
+    </header>
+
+
+    <!-- =================================================
+         HERO
+    ================================================== -->
+
+    <section id="hero" class="hero scene">
+
+      <div class="hero-image"></div>
+
+      <div class="hero-dark"></div>
+
+      <div class="hero-lines">
+
+        <div class="hero-frame frame-a"></div>
+        <div class="hero-frame frame-b"></div>
+        <div class="hero-axis axis-x"></div>
+        <div class="hero-axis axis-y"></div>
+
+        <div class="hero-circle"></div>
+
+      </div>
+
+      <div class="hero-content">
 
         <div class="eyebrow">
-            001 / ACADEMIC RESOURCE PLATFORM
+          <span>001</span>
+          <span>/</span>
+          <span>ACADEMIC RESOURCE PLATFORM</span>
         </div>
 
         <h1>
-
-            ARCHITECTURE
-
-            <br>
-
-            <span>
-                KNOWLEDGE.
-            </span>
-
+          <span>ARCHITECTURE</span>
+          <strong>KNOWLEDGE.</strong>
         </h1>
 
         <p>
-
-            Your architecture knowledge,
-            organized into one digital environment.
-
+          Your architecture knowledge,
+          organized into one digital environment.
         </p>
 
-        <button
-            class="hero-enter"
-            onclick="openYears()"
-        >
-
-            EXPLORE LIBRARY
-
-            <span>→</span>
-
+        <button class="explore-button" id="exploreButton">
+          <span>EXPLORE LIBRARY</span>
+          <b>→</b>
         </button>
 
-    </div>
+      </div>
 
+      <div class="hero-bottom">
 
-    <div class="hero-bottom">
-
-        <span>
-            NEGM / ACADEMIC LIBRARY
-        </span>
+        <span>NEGM / ACADEMIC LIBRARY</span>
 
         <span>
-            SCROLL ↓
+          SCROLL
+          <b>↓</b>
         </span>
 
-    </div>
+      </div>
 
-</section>
+    </section>
 
 
-<!-- =========================================
-     YEARS
-========================================= -->
+    <!-- =================================================
+         YEARS
+    ================================================== -->
 
-<section
-    id="years"
-    class="page-section"
->
+    <section id="years" class="years scene">
 
-    <div class="section-header">
+      <div class="section-header">
 
         <div>
-
-            <small>
-                ACADEMIC STRUCTURE
-            </small>
-
-            <h2>
-                YEARS
-            </h2>
-
+          <small>002 / ACADEMIC YEARS</small>
+          <h2>CHOOSE<br><span>YOUR YEAR.</span></h2>
         </div>
 
-        <span>
-            01 — 04
-        </span>
+        <p>
+          Four academic environments.
+          One architectural knowledge system.
+        </p>
+
+      </div>
+
+
+      <div id="yearsGrid" class="years-grid"></div>
+
+    </section>
+
+
+    <!-- =================================================
+         DYNAMIC ACADEMIC SPACE
+    ================================================== -->
+
+    <section id="academic" class="academic scene hidden">
+
+      <div class="academic-top">
+
+        <button id="backToYears" class="back-button">
+          ← YEARS
+        </button>
+
+        <div id="academicLabel"></div>
+
+      </div>
+
+      <div id="academicContent"></div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       MENU
+  ====================================================== -->
+
+  <div id="menuPanel" class="menu-panel">
+
+    <button id="menuClose">CLOSE ×</button>
+
+    <div class="menu-inner">
+
+      <small>NEGM / NAVIGATION</small>
+
+      <button data-scroll="hero">HOME</button>
+      <button data-scroll="years">YEARS</button>
 
     </div>
 
-
-    <div
-        id="yearsGrid"
-        class="years-grid"
-    ></div>
-
-</section>
+  </div>
 
 
-<!-- =========================================
-     TERMS
-========================================= -->
+  <!-- =====================================================
+       RESOURCE VIEWER
+  ====================================================== -->
 
-<section
-    id="terms"
-    class="page-section hidden-section"
->
+  <div id="viewer" class="viewer">
 
-    <button
-        class="back-button"
-        onclick="openYears()"
-    >
-        ← YEARS
-    </button>
+    <button id="viewerClose">CLOSE ×</button>
 
-    <div
-        id="termContent"
-    ></div>
+    <div class="viewer-content">
 
-</section>
+      <div class="viewer-label" id="viewerLabel"></div>
 
+      <iframe id="pdfViewer"></iframe>
 
-<!-- =========================================
-     SUBJECTS
-========================================= -->
+      <img id="imageViewer" alt="Resource">
 
-<section
-    id="subjects"
-    class="page-section hidden-section"
->
-
-    <button
-        class="back-button"
-        onclick="backToTerms()"
-    >
-        ← TERMS
-    </button>
-
-    <div
-        id="subjectContent"
-    ></div>
-
-</section>
-
-
-<!-- =========================================
-     RESOURCES
-========================================= -->
-
-<section
-    id="resources"
-    class="page-section hidden-section"
->
-
-    <button
-        class="back-button"
-        onclick="backToSubjects()"
-    >
-        ← SUBJECT
-    </button>
-
-    <div
-        id="resourceContent"
-    ></div>
-
-</section>
-
-
-<!-- =========================================
-     SEARCH
-========================================= -->
-
-<section
-    id="searchPage"
-    class="search-page hidden-section"
->
-
-    <button
-        class="back-button"
-        onclick="goHome()"
-    >
-        ← HOME
-    </button>
-
-    <div class="search-wrapper">
-
-        <small>
-            SEARCH LIBRARY
-        </small>
-
-        <input
-            id="searchInput"
-            type="text"
-            placeholder="Search subjects, books, lectures..."
-            oninput="performSearch()"
-        >
-
-        <div
-            id="searchResults"
-            class="search-results"
-        ></div>
+      <div id="emptyViewer">
+        RESOURCE PREVIEW
+      </div>
 
     </div>
 
-</section>
+  </div>
 
 
-<!-- =========================================
-     MOBILE MENU
-========================================= -->
+  <!-- =====================================================
+       SCRIPTS
+  ====================================================== -->
 
-<div
-    id="mobileMenu"
-    class="mobile-menu"
->
+  <script src="data.js"></script>
 
-    <button onclick="goHome()">
-        HOME
-    </button>
+  <!-- GSAP -->
 
-    <button onclick="openYears()">
-        YEARS
-    </button>
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js">
+  </script>
 
-    <button onclick="openSearch()">
-        SEARCH
-    </button>
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js">
+  </script>
 
-</div>
-
-</main>
-
-</div>
-
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+  <script src="app.js"></script>
 
 </body>
 </html>
