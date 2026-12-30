@@ -96,6 +96,36 @@ h1,h2{font-family:'Aref Ruqaa',serif}h1{font-size:2.8rem}h2{font-size:2rem}
 .yc img{width:100%;height:100%;object-fit:cover}
 .yc span{position:absolute;inset:auto 0 0;padding:10px;background:#fffdf8e6;border-top:4px solid var(--c);font-family:'Aref Ruqaa',serif;font-size:1.4rem}
 .yc.pull{transform:scale(1.08)}
+/* برتقالي وأسود */
+:root{--ink:#fff3e6;--mute:#e8b48c}
+body{color:#fff3e6;background:radial-gradient(ellipse 65% 40% at 90% 0,#ff7a1a66,transparent 70%),radial-gradient(ellipse 55% 35% at 0 45%,#ff5c003d,transparent 70%),radial-gradient(ellipse 70% 40% at 85% 100%,#b347004d,transparent 70%),#0a0503;background-attachment:fixed}
+body::before{background:repeating-linear-gradient(115deg,#ff8a3d0d 0 1px,transparent 1px 4px)}
+h1,h2{background:linear-gradient(90deg,#ffb25e,#ff7a1a,#ff9a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{color:#ff9a3d}.mute,.back{color:#e8b48c}
+.card,.row,.cats button,.seg,.pill,#q{background:#1c1008e6;color:#fff3e6;border:1.5px solid #ff8a3d66;box-shadow:4px 5px 0 #ff7a1a26}
+.card small,.row small{color:#e8b48c}
+.card::before{border-color:#ff8a3d88}
+.seg button,.cats button{color:#ffd9b8}
+.seg button.on,.cats button.on{background:linear-gradient(135deg,#ff8a2a,#ff5c00)!important;color:#160a02;border-color:#ff8a2a}
+header .pill{background:#1c1008;color:#ffd9b8;border:1.5px solid #ff8a3d66}
+#q{color:#fff3e6}#q::placeholder{color:#c98d5f}
+.cta{background:linear-gradient(135deg,#ffa03d,#ff6a00);color:#160a02;box-shadow:5px 6px 0 #ff7a1a55,0 0 34px #ff7a1a66}
+.empty{border-color:#ff8a3d66}
+.floor polygon{stroke:#ffb25e}.floor text{fill:#fff3e6}.floor path,.compass{stroke:#ff9a3d}
+.cross{background:#ff8a3d33}
+.art{box-shadow:0 18px 44px #ff7a1a40}
+.yc{box-shadow:0 12px 30px #000c,0 0 0 1.5px #ff8a3d55}
+.yc span{background:#140a04e8;color:#fff3e6;border-top-color:#ff7a1a}
+#view{background:#0d0603;color:#fff3e6}
+#view nav a,#view nav button{background:linear-gradient(135deg,#ffa03d,#ff6a00);color:#160a02}
+#yearTitle{transition:opacity .35s}
+#yearTitle.wait{opacity:0}
+#paperFx{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#0a0503b8;cursor:pointer}
+#paperFx .word{display:flex;gap:6px;direction:rtl;flex-wrap:wrap;justify-content:center;padding:16px}
+#paperFx .sp{width:22px}
+.paper-letter{display:grid;place-items:center;width:52px;height:66px;background:linear-gradient(160deg,#fff8ec,#ffe3c2);color:#3a1c05;border-radius:4px 14px 4px 4px;box-shadow:0 14px 30px #000a,0 0 22px #ff7a1a55;font-family:'Aref Ruqaa',serif;font-size:2rem;font-weight:700;will-change:transform,opacity}
+.paper-blank{position:absolute;width:40px;height:52px;background:#fff3e0;border-radius:3px 12px 3px 3px;box-shadow:0 10px 24px #0009;opacity:.9;will-change:transform,opacity}
+@media(max-width:480px){.paper-letter{width:42px;height:54px;font-size:1.6rem}#paperFx .sp{width:14px}}
 </style>
 </head>
 <body>
@@ -127,17 +157,60 @@ const rows = list => list.length ? list.map(f => `<div class="row"><button class
 const list = (h, items) => app.innerHTML = `<h2>${h}</h2>${rows(items)}`;
 const back = (to, t) => `<button class="back" data-go="${to}">‹ ${t}</button>`;
 
+let fxToken = 0;
+function flyLetters(name) {
+  const title = $('#yearTitle');
+  if (!title || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const token = ++fxToken;
+  title.classList.add('wait');
+  const fx = document.createElement('div');
+  fx.id = 'paperFx'; fx.setAttribute('aria-hidden', 'true');
+  fx.innerHTML = `<div class="word">${[...name].map(ch => ch === ' ' ? '<span class="sp"></span>' : `<span class="paper-letter">${esc(ch)}</span>`).join('')}</div>`;
+  document.body.appendChild(fx);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < 7; i++) {
+    const p = document.createElement('i');
+    p.className = 'paper-blank';
+    p.style.left = rnd(5, 90) + '%'; p.style.top = rnd(5, 85) + '%';
+    fx.appendChild(p);
+    p.animate([
+      { transform: `translate(${rnd(-160,160)}px,${rnd(-220,-60)}px) rotate(${rnd(-160,160)}deg)`, opacity: 0 },
+      { opacity: .95, offset: .25 },
+      { transform: `translate(${rnd(-60,60)}px,${rnd(40,160)}px) rotate(${rnd(-50,50)}deg)`, opacity: 0 }
+    ], { duration: rnd(1100, 1600), delay: i * 70, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+  }
+  const letters = [...fx.querySelectorAll('.paper-letter')];
+  letters.forEach((el, i) => {
+    el.animate([
+      { transform: `translate(${rnd(-45,45)}vw,${rnd(-48,-30)}vh) rotate(${rnd(-200,200)}deg) scale(.6)`, opacity: 0 },
+      { opacity: 1, offset: .3 },
+      { transform: `translate(0,${rnd(-26,-8)}px) rotate(${rnd(-9,9)}deg) scale(1.06)`, opacity: 1, offset: .78 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 950, delay: i * 110, easing: 'cubic-bezier(.25,.9,.3,1.15)', fill: 'both' });
+  });
+  let done = false;
+  const finish = () => {
+    if (done || token !== fxToken) return; done = true;
+    fx.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: 'forwards' })
+      .onfinish = () => fx.remove();
+    title.classList.remove('wait');
+  };
+  fx.addEventListener('pointerdown', finish);
+  setTimeout(finish, 950 + letters.length * 110 + 420);
+}
 function render() {
   const [page = '', a, b = 0, c, d = 0] = location.hash.slice(1).split('/');
   const y = YEARS[a];
   app.style.setProperty('--c', y ? y.color : '#3347d6');
   app.className = '';
-  if (page === 'shelf') {
+  if (page === 'shelf') { flyLetters.last = null;
     app.innerHTML = `<h2>اختار سنتك</h2><div class="yg">${YEARS.map((y, i) => `<button class="yc" style="--c:${y.color}" data-year="${i}"><img src="images/year${i + 1}.jpg" alt="" onerror="this.remove()"><span>${y.name}</span></button>`).join('')}</div>`;
   } else if (page === 'y') {
-    app.innerHTML = `${back('shelf', 'السنين')}<h2>${y.name}</h2>
+    app.innerHTML = `${back('shelf', 'السنين')}<h2 id="yearTitle">${y.name}</h2>
       <div class="seg">${['الترم الأول','الترم التاني'].map((t, i) => `<button class="${i == b ? 'on' : ''}" data-go="y/${a}/${i}">${t}</button>`).join('')}</div>
       ${y.terms[b].map((s, i) => `<button class="card" style="animation-delay:${i * .1}s" data-go="s/${a}/${b}/${i}"><span><b>${esc(s.name)}</b><br><small>${Object.values(s.files).flat().length} ملف</small></span></button>`).join('')}`;
+    if (flyLetters.last !== a) { flyLetters.last = a; flyLetters(y.name); }
+    else fxToken++;
   } else if (page === 's') {
     const s = y.terms[b][c];
     app.innerHTML = `${back(`y/${a}/${b}`, y.name)}<h2>${esc(s.name)}</h2>
