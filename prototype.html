@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEGM — Academic Library</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --paper:#F5F3EE;
+  --ink:#151515;
+  --gold:#B89B5E;
+  --blue:#536778;
+  --line:rgba(21,21,21,.16);
+  --soft:rgba(83,103,120,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+/* =========================
+   PRELOADER / OPENING
+========================= */
+
+#opening{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--paper);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 1s ease, visibility 1s ease;
+}
+
+#opening.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.opening-grid{
+  position:absolute;
+  inset:-20%;
+  background-image:
+    linear-gradient(rgba(83,103,120,.11) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(83,103,120,.11) 1px,transparent 1px);
+  background-size:80px 80px;
+  transform:scale(3);
+  animation:gridReveal 2.8s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+.opening-line{
+  position:absolute;
+  height:1px;
+  width:0;
+  background:var(--ink);
+}
+
+.line-a{
+  top:43%;
+  left:10%;
+  animation:drawLine 1.3s .35s forwards;
+}
+
+.line-b{
+  top:57%;
+  right:8%;
+  animation:drawLine 1.3s .65s forwards;
+}
+
+.opening-axis{
+  position:absolute;
+  width:1px;
+  height:0;
+  background:rgba(83,103,120,.45);
+  left:50%;
+  top:20%;
+  animation:drawVertical 1.5s .5s forwards;
+}
+
+.opening-content{
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+.logo-letters{
+  display:flex;
+  justify-content:center;
+  gap:55px;
+  font-size:clamp(70px,9vw,150px);
+  font-weight:800;
+  letter-spacing:.02em;
+}
+
+.logo-letters span{
+  display:block;
+  opacity:0;
+  transform:translateY(-100px) rotate(-12deg) scale(.8);
+  animation:letterIn .7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.logo-letters span:nth-child(1){animation-delay:.55s}
+.logo-letters span:nth-child(2){animation-delay:.72s}
+.logo-letters span:nth-child(3){animation-delay:.89s}
+.logo-letters span:nth-child(4){animation-delay:1.06s}
+
+.logo-sub{
+  margin-top:12px;
+  font-family:"Space Mono",monospace;
+  font-size:12px;
+  letter-spacing:.35em;
+  opacity:0;
+  animation:fadeUp .7s 1.5s forwards;
+}
+
+.logo-rule{
+  width:0;
+  height:2px;
+  margin:22px auto 0;
+  background:var(--gold);
+  animation:goldLine 1s 1.7s forwards;
+}
+
+.opening-coordinates{
+  position:absolute;
+  bottom:40px;
+  left:45px;
+  font:10px "Space Mono",monospace;
+  letter-spacing:.12em;
+  opacity:.45;
+}
+
+.opening-mark{
+  position:absolute;
+  top:40px;
+  right:45px;
+  font:11px "Space Mono",monospace;
+  opacity:.45;
+}
+
+/* =========================
+   NAV
+========================= */
+
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:78px;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 55px;
+  border-bottom:1px solid rgba(21,21,21,.08);
+  background:rgba(245,243,238,.88);
+  backdrop-filter:blur(10px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.brand small{
+  font:9px "Space Mono",monospace;
+  opacity:.5;
+  letter-spacing:.12em;
+}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+.nav-links a{
+  position:relative;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-8px;
+  width:0;
+  height:1px;
+  background:var(--gold);
+  transition:width .3s ease;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+.sound-btn{
+  border:1px solid var(--line);
+  background:transparent;
+  padding:10px 14px;
+  font:10px "Space Mono",monospace;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.sound-btn:hover{
+  background:var(--ink);
+  color:var(--paper);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  padding:150px 8vw 80px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.blueprint{
+  position:absolute;
+  inset:-15%;
+  pointer-events:none;
+  transition:transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.grid{
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(83,103,120,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(83,103,120,.08) 1px,transparent 1px);
+  background-size:70px 70px;
+}
+
+.axis{
+  position:absolute;
+  background:rgba(83,103,120,.25);
+}
+
+.axis-x{
+  width:100%;
+  height:1px;
+  top:50%;
+}
+
+.axis-y{
+  height:100%;
+  width:1px;
+  left:48%;
+}
+
+.circle{
+  position:absolute;
+  border:1px solid rgba(83,103,120,.22);
+  border-radius:50%;
+}
+
+.c1{
+  width:500px;
+  height:500px;
+  left:4%;
+  top:8%;
+}
+
+.c2{
+  width:280px;
+  height:280px;
+  right:12%;
+  bottom:12%;
+}
+
+.dimension{
+  position:absolute;
+  color:var(--blue);
+  font:10px "Space Mono",monospace;
+  opacity:.6;
+}
+
+.d1{
+  top:28%;
+  left:13%;
+}
+
+.d2{
+  right:15%;
+  top:25%;
+}
+
+.d3{
+  bottom:20%;
+  left:43%;
+}
+
+.dim-line{
+  display:inline-block;
+  width:130px;
+  height:1px;
+  background:currentColor;
+  vertical-align:middle;
+  margin:0 8px;
+}
+
+.section-mark{
+  position:absolute;
+  color:var(--gold);
+  font:11px "Space Mono",monospace;
+}
+
+.sm1{
+  left:22%;
+  bottom:24%;
+}
+
+.sm2{
+  right:24%;
+  top:32%;
+}
+
+.hero-content{
+  position:relative;
+  z-index:3;
+  max-width:1100px;
+}
+
+.eyebrow{
+  font:11px "Space Mono",monospace;
+  letter-spacing:.2em;
+  color:var(--blue);
+  margin-bottom:25px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp .8s 2.9s forwards;
+}
+
+.hero h1{
+  font-size:clamp(58px,7.8vw,125px);
+  line-height:.88;
+  letter-spacing:-.065em;
+  font-weight:800;
+  max-width:1100px;
+}
+
+.hero h1 .word{
+  display:inline-block;
+  overflow:hidden;
+  margin-right:.18em;
+}
+
+.hero h1 .word span{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(120px);
+}
+
+.hero h1 .word:nth-child(1) span{
+  animation:textIn .9s 3s forwards;
+}
+
+.hero h1 .word:nth-child(2) span{
+  animation:textIn .9s 3.15s forwards;
+}
+
+.hero h1 .word:nth-child(3) span{
+  animation:textIn .9s 3.3s forwards;
+}
+
+.hero h1 .word:nth-child(4) span{
+  animation:textIn .9s 3.45s forwards;
+}
+
+.hero-copy{
+  margin-top:32px;
+  font-size:20px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeUp .8s 3.65s forwards;
+}
+
+.search{
+  margin-top:42px;
+  width:min(650px,100%);
+  height:64px;
+  border:1px solid rgba(21,21,21,.28);
+  display:flex;
+  align-items:center;
+  background:rgba(245,243,238,.65);
+  opacity:0;
+  transform:scale(.94);
+  animation:searchIn .8s 3.8s forwards;
+}
+
+.search span{
+  padding:0 20px;
+  font:11px "Space Mono",monospace;
+  color:var(--blue);
+}
+
+.search input{
+  flex:1;
+  height:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  font:14px Inter,sans-serif;
+  color:var(--ink);
+}
+
+.search button{
+  height:100%;
+  width:100px;
+  border:0;
+  border-left:1px solid var(--line);
+  background:var(--ink);
+  color:var(--paper);
+  font:10px "Space Mono",monospace;
+  cursor:pointer;
+}
+
+.hero-meta{
+  position:absolute;
+  right:7vw;
+  bottom:80px;
+  font:10px "Space Mono",monospace;
+  color:var(--blue);
+  line-height:2;
+}
+
+/* =========================
+   YEAR SHORTCUTS
+========================= */
+
+.year-strip{
+  min-height:220px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.year-shortcut{
+  position:relative;
+  padding:38px;
+  border-right:1px solid var(--line);
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.year-shortcut:last-child{
+  border-right:0;
+}
+
+.year-shortcut::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--ink);
+  transform:translateY(101%);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+
+.year-shortcut:hover::before{
+  transform:translateY(0);
+}
+
+.year-shortcut *{
+  position:relative;
+  z-index:2;
+}
+
+.year-number{
+  font-size:70px;
+  font-weight:800;
+  letter-spacing:-.07em;
+  transition:.5s;
+}
+
+.year-shortcut:hover{
+  color:var(--paper);
+}
+
+.year-shortcut:hover .year-number{
+  transform:translateX(10px);
+}
+
+.year-name{
+  font:11px "Space Mono",monospace;
+  margin-top:15px;
+  letter-spacing:.12em;
+}
+
+.year-arrow{
+  position:absolute;
+  right:35px;
+  bottom:35px;
+  font-size:22px;
+  transition:.4s;
+}
+
+.year-shortcut:hover .year-arrow{
+  transform:translateX(10px);
+  color:var(--gold);
+}
+
+/* =========================
+   YEARS SECTION
+========================= */
+
+.years{
+  padding:150px 8vw;
+  position:relative;
+}
+
+.section-label{
+  font:10px "Space Mono",monospace;
+  color:var(--blue);
+  letter-spacing:.18em;
+}
+
+.section-title{
+  margin-top:18px;
+  font-size:clamp(45px,6vw,90px);
+  letter-spacing:-.06em;
+  line-height:.95;
+}
+
+.section-copy{
+  margin-top:25px;
+  max-width:550px;
+  color:#555;
+  line-height:1.7;
+}
+
+.year-list{
+  margin-top:100px;
+}
+
+.year-row{
+  position:relative;
+  min-height:170px;
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:170px 1fr 1fr 80px;
+  align-items:center;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.year-row:last-child{
+  border-bottom:1px solid var(--line);
+}
+
+.year-row::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(83,103,120,.055);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .6s ease;
+}
+
+.year-row:hover::before{
+  transform:scaleX(1);
+}
+
+.year-big{
+  position:relative;
+  z-index:2;
+  font-size:75px;
+  font-weight:800;
+  letter-spacing:-.08em;
+  transition:.5s;
+}
+
+.year-row:hover .year-big{
+  color:var(--gold);
+  transform:translateX(12px);
+}
+
+.year-row h3,
+.year-row p,
+.year-row .row-arrow{
+  position:relative;
+  z-index:2;
+}
+
+.year-row h3{
+  font-size:24px;
+}
+
+.year-row p{
+  font-size:13px;
+  color:#666;
+}
+
+.row-arrow{
+  font-size:24px;
+  transition:.4s;
+}
+
+.year-row:hover .row-arrow{
+  transform:translateX(12px);
+}
+
+/* =========================
+   SUBJECTS
+========================= */
+
+.subjects{
+  background:var(--ink);
+  color:var(--paper);
+  padding:150px 8vw;
+}
+
+.subjects .section-label{
+  color:#a8b8c2;
+}
+
+.subjects .section-copy{
+  color:#aaa;
+}
+
+.subject-list{
+  margin-top:90px;
+}
+
+.subject{
+  position:relative;
+  min-height:150px;
+  border-top:1px solid rgba(245,243,238,.18);
+  display:grid;
+  grid-template-columns:100px 1fr 180px 50px;
+  align-items:center;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.subject:last-child{
+  border-bottom:1px solid rgba(245,243,238,.18);
+}
+
+.subject::after{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border:1px solid rgba(184,155,94,.25);
+  border-radius:50%;
+  right:-250px;
+  top:-170px;
+  transform:scale(.5);
+  opacity:0;
+  transition:.7s;
+}
+
+.subject:hover::after{
+  transform:scale(1);
+  opacity:1;
+}
+
+.subject-number{
+  font:14px "Space Mono",monospace;
+  color:var(--gold);
+}
+
+.subject-name{
+  font-size:28px;
+  font-weight:600;
+  transition:.4s;
+}
+
+.subject:hover .subject-name{
+  transform:translateX(12px);
+}
+
+.subject-year{
+  font:10px "Space Mono",monospace;
+  color:#9ca8ad;
+}
+
+.subject-arrow{
+  font-size:24px;
+  transition:.4s;
+}
+
+.subject:hover .subject-arrow{
+  transform:translateX(10px);
+  color:var(--gold);
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+  padding:110px 8vw;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+}
+
+.stat{
+  background:var(--paper);
+  padding:70px 40px;
+}
+
+.stat-number{
+  font-size:75px;
+  font-weight:800;
+  letter-spacing:-.08em;
+}
+
+.stat-label{
+  margin-top:10px;
+  font:10px "Space Mono",monospace;
+  color:var(--blue);
+  letter-spacing:.15em;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  border-top:2px solid var(--gold);
+  padding:70px 8vw;
+  display:flex;
+  justify-content:space-between;
+}
+
+.footer-brand{
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.footer-copy{
+  margin-top:15px;
+  max-width:320px;
+  color:#666;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.footer-meta{
+  font:10px "Space Mono",monospace;
+  color:#666;
+  text-align:right;
+  line-height:2;
+}
+
+/* =========================
+   TRANSITION
+========================= */
+
+#transition{
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  background:var(--paper);
+  pointer-events:none;
+  opacity:0;
+  transform:scale(.9);
+}
+
+#transition.active{
+  animation:pageZoom 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes gridReveal{
+  to{transform:scale(1)}
+}
+
+@keyframes drawLine{
+  to{width:80%}
+}
+
+@keyframes drawVertical{
+  to{height:60%}
+}
+
+@keyframes letterIn{
+  to{
+    opacity:1;
+    transform:translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes goldLine{
+  to{width:150px}
+}
+
+@keyframes textIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes searchIn{
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes pageZoom{
+  0%{
+    opacity:0;
+    transform:scale(.9);
+  }
+  35%{
+    opacity:1;
+    transform:scale(1);
+  }
+  100%{
+    opacity:0;
+    transform:scale(1.15);
+  }
+}
+
+/* =========================
+   DESKTOP ONLY
+========================= */
+
+@media(max-width:900px){
+  body::before{
+    content:"DESKTOP PROTOTYPE";
+    position:fixed;
+    inset:0;
+    z-index:20000;
+    background:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font:12px "Space Mono",monospace;
+    letter-spacing:.15em;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+
+  <div class="opening-grid"></div>
+  <div class="opening-line line-a"></div>
+  <div class="opening-line line-b"></div>
+  <div class="opening-axis"></div>
+
+  <div class="opening-content">
+    <div class="logo-letters">
+      <span>N</span>
+      <span>E</span>
+      <span>G</span>
+      <span>M</span>
+    </div>
+
+    <div class="logo-sub">ACADEMIC LIBRARY</div>
+    <div class="logo-rule"></div>
+  </div>
+
+  <div class="opening-coordinates">
+    X: 24.8000 / Y: 30.8000 / SCALE 01:100
+  </div>
+
+  <div class="opening-mark">
+    ARCH / 001
+  </div>
+
+</div>
+
+<div id="transition"></div>
+
+<nav>
+  <div class="brand">
+    NEGM
+    <small>ACADEMIC LIBRARY</small>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#years">YEARS</a></li>
+    <li><a href="#subjects">SUBJECTS</a></li>
+    <li><a href="#about">ABOUT</a></li>
+  </ul>
+
+  <button class="sound-btn" id="soundBtn">🔊 SOUND ON</button>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="blueprint" id="blueprint">
+
+    <div class="grid"></div>
+
+    <div class="axis axis-x"></div>
+    <div class="axis axis-y"></div>
+
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+
+    <div class="dimension d1">
+      4200 <span class="dim-line"></span> 3600
+    </div>
+
+    <div class="dimension d2">
+      01 <span class="dim-line"></span> 2400
+    </div>
+
+    <div class="dimension d3">
+      6000 <span class="dim-line"></span> 6000
+    </div>
+
+    <div class="section-mark sm1">A — A ●</div>
+    <div class="section-mark sm2">B — B ●</div>
+
+  </div>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      ACADEMIC RESOURCE PLATFORM
+    </div>
+
+    <h1>
+      <span class="word"><span>YOUR</span></span>
+      <span class="word"><span>ARCHITECTURE</span></span>
+      <span class="word"><span>KNOWLEDGE,</span></span>
+      <span class="word"><span>ORGANIZED.</span></span>
+    </h1>
+
+    <p class="hero-copy">
+      كل موادك الدراسية في مكان واحد.
+    </p>
+
+    <div class="search">
+      <span>⌕</span>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search subjects, lectures, books, files..."
+      >
+      <button id="searchBtn">SEARCH</button>
+    </div>
+
+  </div>
+
+  <div class="hero-meta">
+    ARCH / DIGITAL LIBRARY<br>
+    SYSTEM 01 — 2026
+  </div>
+
+</section>
+
+<section class="year-strip">
+
+  <div class="year-shortcut" data-year="01">
+    <div class="year-number">01</div>
+    <div class="year-name">FIRST YEAR</div>
+    <div class="year-arrow">→</div>
+  </div>
+
+  <div class="year-shortcut" data-year="02">
+    <div class="year-number">02</div>
+    <div class="year-name">SECOND YEAR</div>
+    <div class="year-arrow">→</div>
+  </div>
+
+  <div class="year-shortcut" data-year="03">
+    <div class="year-number">03</div>
+    <div class="year-name">THIRD YEAR</div>
+    <div class="year-arrow">→</div>
+  </div>
+
+  <div class="year-shortcut" data-year="04">
+    <div class="year-number">04</div>
+    <div class="year-name">FOURTH YEAR</div>
+    <div class="year-arrow">→</div>
+  </div>
+
+</section>
+
+<section class="years" id="years">
+
+  <div class="section-label">01 / ACADEMIC STRUCTURE</div>
+
+  <h2 class="section-title">
+    EXPLORE<br>BY YEAR
+  </h2>
+
+  <p class="section-copy">
+    Access your complete academic resources by study year.
+  </p>
+
+  <div class="year-list">
+
+    <div class="year-row">
+      <div class="year-big">01</div>
+      <h3>FIRST YEAR</h3>
+      <p>Foundation & Architectural Basics</p>
+      <div class="row-arrow">→</div>
+    </div>
+
+    <div class="year-row">
+      <div class="year-big">02</div>
+      <h3>SECOND YEAR</h3>
+      <p>Design Development & Core Studies</p>
+      <div class="row-arrow">→</div>
+    </div>
+
+    <div class="year-row">
+      <div class="year-big">03</div>
+      <h3>THIRD YEAR</h3>
+      <p>Advanced Design & Specialization</p>
+      <div class="row-arrow">→</div>
+    </div>
+
+    <div class="year-row">
+      <div class="year-big">04</div>
+      <h3>FOURTH YEAR</h3>
+      <p>Graduation & Professional Studies</p>
+      <div class="row-arrow">→</div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="subjects" id="subjects">
+
+  <div class="section-label">02 / ACADEMIC RESOURCES</div>
+
+  <h2 class="section-title">
+    BROWSE<br>SUBJECTS
+  </h2>
+
+  <p class="section-copy">
+    Find lectures, books, summaries and exams by subject.
+  </p>
+
+  <div class="subject-list">
+
+    <div class="subject" data-subject="Architectural Design">
+      <div class="subject-number">01</div>
+      <div class="subject-name">ARCHITECTURAL DESIGN</div>
+      <div class="subject-year">1ST YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+    <div class="subject" data-subject="Architectural Drawing">
+      <div class="subject-number">02</div>
+      <div class="subject-name">ARCHITECTURAL DRAWING</div>
+      <div class="subject-year">1ST YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+    <div class="subject" data-subject="Building Construction">
+      <div class="subject-number">03</div>
+      <div class="subject-name">BUILDING CONSTRUCTION</div>
+      <div class="subject-year">2ND YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+    <div class="subject" data-subject="History of Architecture">
+      <div class="subject-number">04</div>
+      <div class="subject-name">HISTORY OF ARCHITECTURE</div>
+      <div class="subject-year">2ND YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+    <div class="subject" data-subject="Structural Design">
+      <div class="subject-number">05</div>
+      <div class="subject-name">STRUCTURAL DESIGN</div>
+      <div class="subject-year">3RD YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+    <div class="subject" data-subject="Urban Design">
+      <div class="subject-number">06</div>
+      <div class="subject-name">URBAN DESIGN</div>
+      <div class="subject-year">4TH YEAR</div>
+      <div class="subject-arrow">→</div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="stats">
+
+  <div class="stat">
+    <div class="stat-number" data-target="4">0</div>
+    <div class="stat-label">ACADEMIC YEARS</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-number" data-target="24">0</div>
+    <div class="stat-label">SUBJECTS</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-number" data-target="1200">0</div>
+    <div class="stat-label">RESOURCES</div>
+  </div>
+
+</section>
+
+</main>
+
+<footer id="about">
+
+  <div>
+    <div class="footer-brand">
+      NEGM / ACADEMIC LIBRARY
+    </div>
+
+    <div class="footer-copy">
+      A digital academic resource platform for architecture students.
+    </div>
+  </div>
+
+  <div class="footer-meta">
+    © 2026 NEGM ACADEMIC LIBRARY<br>
+    ALL RIGHTS RESERVED<br>
+    BUILT FOR ARCHITECTURE STUDENTS
+  </div>
+
+</footer>
+
+<script>
+
+/* =================================
+   SOUND ENGINE
+================================= */
+
+let soundEnabled = true;
+let audioCtx = null;
+
+const soundBtn = document.getElementById("soundBtn");
+
+function initAudio(){
+
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if(audioCtx.state === "suspended"){
+    audioCtx.resume();
+  }
+}
+
+function tone(
+  frequency=440,
+  duration=.08,
+  type="sine",
+  volume=.025
+){
+
+  if(!soundEnabled) return;
+
+  initAudio();
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = type;
+  osc.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    volume,
+    audioCtx.currentTime+.01
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioCtx.currentTime+duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime+duration);
+}
+
+function whoosh(){
+
+  if(!soundEnabled) return;
+
+  initAudio();
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type="sine";
+
+  osc.frequency.setValueAtTime(
+    120,
+    audioCtx.currentTime
+  );
+
+  osc.frequency.exponentialRampToValueAtTime(
+    650,
+    audioCtx.currentTime+.55
+  );
+
+  gain.gain.setValueAtTime(
+    .0001,
+    audioCtx.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .04,
+    audioCtx.currentTime+.08
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    .0001,
+    audioCtx.currentTime+.55
+  );
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  osc.stop(audioCtx.currentTime+.6);
+}
+
+soundBtn.addEventListener("click",()=>{
+
+  soundEnabled=!soundEnabled;
+
+  soundBtn.textContent =
+    soundEnabled
+    ? "🔊 SOUND ON"
+    : "🔇 SOUND OFF";
+
+  if(soundEnabled){
+    initAudio();
+    tone(520,.1,"sine",.035);
+  }
+
+});
+
+
+/* =================================
+   OPENING
+================================= */
+
+window.addEventListener("load",()=>{
+
+  setTimeout(()=>{
+
+    document.getElementById("opening")
+      .classList.add("hide");
+
+  },5200);
+
+});
+
+
+/* =================================
+   MOUSE PARALLAX
+================================= */
+
+const blueprint =
+document.getElementById("blueprint");
+
+document.addEventListener("mousemove",(e)=>{
+
+  const x =
+    (e.clientX / window.innerWidth - .5);
+
+  const y =
+    (e.clientY / window.innerHeight - .5);
+
+  blueprint.style.transform =
+    `translate(${-x*18}px,${-y*12}px)`;
+
+});
+
+
+/* =================================
+   HERO SCROLL CAMERA
+================================= */
+
+window.addEventListener("scroll",()=>{
+
+  const scrollY=window.scrollY;
+
+  const hero=
+    document.querySelector(".hero");
+
+  const blueprint=
+    document.getElementById("blueprint");
+
+  if(scrollY < window.innerHeight){
+
+    const scale =
+      1 + scrollY / 5000;
+
+    const move =
+      scrollY * .08;
+
+    blueprint.style.transform =
+      `translateY(${move}px) scale(${scale})`;
+
+  }
+
+});
+
+
+/* =================================
+   HOVER SOUND
+================================= */
+
+document.querySelectorAll(
+  ".year-shortcut,.subject,.year-row,.nav-links a"
+).forEach(el=>{
+
+  let played=false;
+
+  el.addEventListener("mouseenter",()=>{
+
+    if(!played){
+
+      tone(420,.045,"square",.012);
+
+      played=true;
+
+      setTimeout(()=>{
+        played=false;
+      },300);
+
+    }
+
+  });
+
+});
+
+
+/* =================================
+   YEAR CLICK
+================================= */
+
+document.querySelectorAll(".year-shortcut")
+.forEach(el=>{
+
+  el.addEventListener("click",()=>{
+
+    tone(320,.08,"square",.02);
+    whoosh();
+
+    document
+      .getElementById("years")
+      .scrollIntoView({
+        behavior:"smooth"
+      });
+
+  });
+
+});
+
+
+/* =================================
+   SUBJECT TRANSITION
+================================= */
+
+const transition =
+document.getElementById("transition");
+
+document.querySelectorAll(".subject")
+.forEach(subject=>{
+
+  subject.addEventListener("click",()=>{
+
+    tone(250,.08,"square",.03);
+
+    setTimeout(()=>{
+      whoosh();
+    },80);
+
+    transition.classList.add("active");
+
+    setTimeout(()=>{
+
+      alert(
+        "SUBJECT PAGE\n\n" +
+        subject.dataset.subject +
+        "\n\nThe real subject page will be connected after the Desktop motion system is approved."
+      );
+
+      transition.classList.remove("active");
+
+    },700);
+
+  });
+
+});
+
+
+/* =================================
+   SEARCH
+================================= */
+
+const searchInput =
+document.getElementById("searchInput");
+
+document.getElementById("searchBtn")
+.addEventListener("click",()=>{
+
+  initAudio();
+  tone(600,.09,"sine",.025);
+
+  const value =
+    searchInput.value.trim();
+
+  if(value){
+
+    alert(
+      "SEARCH\n\nSearching for: " +
+      value
+    );
+
+  }
+
+});
+
+
+searchInput.addEventListener("keydown",(e)=>{
+
+  if(e.key==="Enter"){
+
+    document
+      .getElementById("searchBtn")
+      .click();
+
+  }
+
+});
+
+
+/* =================================
+   STATS COUNTERS
+================================= */
+
+const counters =
+document.querySelectorAll(".stat-number");
+
+const observer =
+new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+    if(!entry.isIntersecting) return;
+
+    const counter =
+      entry.target;
+
+    const target =
+      Number(counter.dataset.target);
+
+    let current=0;
+
+    const step =
+      Math.max(1,Math.ceil(target/60));
+
+    const timer =
+      setInterval(()=>{
+
+        current += step;
+
+        if(current >= target){
+
+          current=target;
+
+          clearInterval(timer);
+
+        }
+
+        counter.textContent =
+          current.toLocaleString();
+
+      },20);
+
+    observer.unobserve(counter);
+
+  });
+
+},{
+  threshold:.5
+});
+
+counters.forEach(c=>observer.observe(c));
+
+
+/* =================================
+   FIRST USER INTERACTION
+================================= */
+
+document.addEventListener(
+  "pointerdown",
+  ()=>{
+    initAudio();
+  },
+  {once:true}
+);
+
+</script>
+
+</body>
+</html>
